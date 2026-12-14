@@ -1,6 +1,6 @@
-=== morkva Liqpay Extended ===
+=== morkva Payment Gateway for LiqPay ===
 Contributors: bandido, dpmine
-Plugin Name: morkva Liqpay Extended
+Plugin Name: morkva Payment Gateway for LiqPay
 Tags: LiqPay, Ликпей, Лікпей
 Tested up to: 7.1
 Stable tag: 1.0.14

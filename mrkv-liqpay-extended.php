@@ -1,6 +1,6 @@
 <?php
 /*
- * Plugin Name:morkva Liqpay Extended
+ * Plugin Name: morkva Payment Gateway for LiqPay
  * Description: LiqPay Payment Gateway with callback by morkva
  * Version: 1.0.14
  * Tested up to: 7.1
