@@ -282,7 +282,7 @@ msgid "morkva LiqPay - Instant payments around the world"
 msgstr ""
 
 #. Name of the plugin
-msgid "morkva Liqpay Extended"
+msgid "morkva Payment Gateway for LiqPay"
 msgstr ""
 
 #: includes/class-wc-gateway-morkva-liqpay.php:246

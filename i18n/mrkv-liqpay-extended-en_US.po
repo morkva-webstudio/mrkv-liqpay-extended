@@ -304,8 +304,8 @@ msgstr "morkva LiqPay - Instant payments around the world"
 
 #. Name of the plugin
 #| msgid "Morkva Liqpay Extended"
-msgid "morkva Liqpay Extended"
-msgstr "morkva Liqpay Extended"
+msgid "morkva Payment Gateway for LiqPay"
+msgstr "morkva Payment Gateway for LiqPay"
 
 #: includes/class-wc-gateway-morkva-liqpay.php:246
 msgid "National cashback"
