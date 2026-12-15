@@ -4,7 +4,7 @@
  * Description: LiqPay Payment Gateway with callback by morkva
  * Version: 1.0.15
  * Requires at least: 5.2
- * Requires PHP: 7.1
+ * Requires PHP: 7.4
  * Author: morkva
  * Author URI: https://morkva.co.ua
  * Text Domain: mrkv-liqpay-extended
