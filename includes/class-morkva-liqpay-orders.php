@@ -439,6 +439,15 @@ if (!class_exists('MRKV_LIQPAY_ORDERS'))
 	            $order_status = $order->get_status();
 		        if ($order_status == 'on-hold') 
 		        {
+		        	# The amount field of the hold block: LiqPay charges it and releases the rest
+		        	$amount = isset($_POST['finalization_amount']) ? str_replace(',', '.', preg_replace('/\s+/u', '', sanitize_text_field(wp_unslash($_POST['finalization_amount'])))) : (string) $order->get_total();
+
+		        	if((float) $amount <= 0 || ($amount !== (string) $order->get_total() && !preg_match('/^\d+(\.\d{1,2})?$/', $amount)))
+		        	{
+		        		$order->add_order_note('Error: ' . __('Enter amount', 'mrkv-liqpay-extended') . ' (' . esc_html($amount) . ')');
+		        		return;
+		        	}
+
 		        	# Get token by mono gateway
 		    		$wc_gateways      = new WC_Payment_Gateways();
 		    		$payment_gateways = $wc_gateways->get_available_payment_gateways();
@@ -449,7 +458,7 @@ if (!class_exists('MRKV_LIQPAY_ORDERS'))
         			require_once(__DIR__ . '/classes/MorkvaLiqPay.php');
         			$mrkv_liqpay_payment = new MorkvaLiqPay($mrkv_liqpay_token['public_key'], $mrkv_liqpay_token['private_key']);
 
-        			$result = $mrkv_liqpay_payment->mrkv_liqpay_hold_final($order_id, $order->get_total());
+        			$result = $mrkv_liqpay_payment->mrkv_liqpay_hold_final($order_id, (float) $amount);
 
         			if(isset($result['error']))
         			{
@@ -458,7 +467,7 @@ if (!class_exists('MRKV_LIQPAY_ORDERS'))
         			else
         			{
         				$order->update_meta_data('mrkv_liqpay_hold_final_date', current_time('mysql'));
-        				$order->add_order_note(__('Hold finalized', 'mrkv-liqpay-extended'));
+        				$order->add_order_note(__('Hold finalized', 'mrkv-liqpay-extended') . ': ' . $amount . ' ' . $order->get_currency());
 		            	$order->payment_complete();
 		            	$order->save();
         			}
