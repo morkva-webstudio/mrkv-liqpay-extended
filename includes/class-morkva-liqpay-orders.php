@@ -59,7 +59,8 @@ if (!class_exists('MRKV_LIQPAY_ORDERS'))
 		{
             $payment_method = $order->get_payment_method();
 
-            if('morkva-liqpay' == $payment_method)
+            # Only the money that is still on hold: for a charged payment the same LiqPay request is a full refund
+            if('morkva-liqpay' == $payment_method && $order->get_meta('mrkv_liqpay_accuiring_action') == 'hold' && !$order->get_meta('mrkv_liqpay_hold_final_date') && $order->get_meta('mrkv_liqpay_payment_status') != 'success')
             {
 				$wc_gateways      = WC()->payment_gateways();
 	    		$payment_gateways = $wc_gateways->get_available_payment_gateways();
@@ -456,6 +457,7 @@ if (!class_exists('MRKV_LIQPAY_ORDERS'))
         			}
         			else
         			{
+        				$order->update_meta_data('mrkv_liqpay_hold_final_date', current_time('mysql'));
         				$order->add_order_note(__('Hold finalized', 'mrkv-liqpay-extended'));
 		            	$order->payment_complete();
 		            	$order->save();
