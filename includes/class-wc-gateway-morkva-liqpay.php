@@ -758,7 +758,8 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
             # Check status response 
             if ($status == 'success' || $status == 'sandbox' || $status == 'hold_wait' || $status == 'wait_secure') 
             {
-                if(!$order->has_status('processing'))
+                # LiqPay repeats callbacks: a paid order, or a held order told about the same hold again, is already handled
+                if(!$order->is_paid() && !($status == 'hold_wait' && $order->has_status('on-hold')))
                 {
                     $message = '';
 
