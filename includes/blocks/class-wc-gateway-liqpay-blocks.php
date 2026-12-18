@@ -31,7 +31,9 @@ final class WC_Gateway_Morkva_Liqpay_Blocks extends AbstractPaymentMethodType
         $this->settings = get_option( "woocommerce_{$this->name}_settings", array() );
 
         # Initialize payment gateway
-        $this->gateway = new WC_Gateway_Morkva_Liqpay();
+        # The gateway WooCommerce has loaded: a new one would add a second handler of the bank callback
+        $gateways = WC()->payment_gateways()->payment_gateways();
+        $this->gateway = isset($gateways[$this->name]) ? $gateways[$this->name] : new WC_Gateway_Morkva_Liqpay();
     }
 
     /**
