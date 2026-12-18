@@ -3,7 +3,7 @@ Contributors: bandido, dpmine
 Plugin Name: morkva Payment Gateway for LiqPay
 Tags: LiqPay, Ликпей, Лікпей
 Tested up to: 7.2
-Stable tag: 1.0.15
+Stable tag: 1.0.16
 WC tested up to: 11.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -33,6 +33,11 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 
 Потрібна підтримка чи додатковий функціонал? support@morkva.co.ua
+
+= 1.0.16 =
+* [fix] виправили помилку старих замовленнях з вимкненим методом оплати
+* [fix] виправили повернення коштів за оплачене замовлення
+* [fix] виправили списання hold
 
 = 1.0.15 =
 * [dev] перевірили сумісність з WordPress 7.2
