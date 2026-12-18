@@ -389,8 +389,9 @@ if (!class_exists('MRKV_LIQPAY_ORDERS'))
 		        if ($order_status == 'on-hold') 
 		        {
 		        	# Get token by mono gateway
+		        	# All registered methods, not only the available ones: the order stays even if its method is turned off
 		    		$wc_gateways      = new WC_Payment_Gateways();
-		    		$payment_gateways = $wc_gateways->get_available_payment_gateways();
+		    		$payment_gateways = $wc_gateways->payment_gateways();
 		    		$liqpay_payment_gateway = $payment_gateways['morkva-liqpay'];
 
 		    		# Include Api morkva liqpay
@@ -439,8 +440,9 @@ if (!class_exists('MRKV_LIQPAY_ORDERS'))
 		        if ($order_status == 'on-hold') 
 		        {
 		        	# Get token by mono gateway
+		        	# All registered methods, not only the available ones: the order stays even if its method is turned off
 		    		$wc_gateways      = new WC_Payment_Gateways();
-		    		$payment_gateways = $wc_gateways->get_available_payment_gateways();
+		    		$payment_gateways = $wc_gateways->payment_gateways();
 		    		$liqpay_payment_gateway = $payment_gateways['morkva-liqpay'];
 		    		$mrkv_liqpay_token = $liqpay_payment_gateway->get_keys_access();
 
