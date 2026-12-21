@@ -758,7 +758,8 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
             # Check status response 
             if ($status == 'success' || $status == 'sandbox' || $status == 'hold_wait' || $status == 'wait_secure') 
             {
-                if(!$order->has_status('processing'))
+                # LiqPay repeats callbacks: a paid order, or a held order told about the same hold again, is already handled
+                if(!$order->is_paid() && !($status == 'hold_wait' && $order->has_status('on-hold')))
                 {
                     $message = '';
 
@@ -898,9 +899,10 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
             } 
             else 
             {
+                # A cancelled hold or a refund also ends in a failure status: an order the shop already closed stays as it is
                 $failure_statuses = array('failure', 'error', 'reversed', 'expired');
 
-                if(in_array($status, $failure_statuses, true) && !$order->is_paid())
+                if(in_array($status, $failure_statuses, true) && !$order->is_paid() && !$order->has_status(array('cancelled', 'refunded', 'failed')))
                 {
                     $order->update_status(
                         'failed',
