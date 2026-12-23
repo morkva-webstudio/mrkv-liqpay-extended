@@ -12,6 +12,7 @@ const Mrkv_Liqpay_Gateway = {
         settings_mrkv_liqpay.icon ? window.wp.element.createElement("img", {
           src: settings_mrkv_liqpay.icon,
           alt: label_mrkv_liqpay,
+          style: settings_mrkv_liqpay.icon_width ? { width: settings_mrkv_liqpay.icon_width + 'px', maxWidth: '100%', height: 'auto' } : undefined,
         }) : null,
         "  " + label_mrkv_liqpay
       )

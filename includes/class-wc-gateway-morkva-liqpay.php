@@ -213,41 +213,35 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
                 'type' => 'title',
                 'description' => __( 'Configure the display of the payment method logo on the checkout page', 'mrkv-liqpay-extended' ),
             ),
-            'liqpay_image_type_black' => array(
-                'title' => __( 'Image style', 'mrkv-liqpay-extended' ),
-                'type' => 'checkbox',
-                'label' => __( 'For white background', 'mrkv-liqpay-extended' ) . '<span></span><p style="padding: 20px;"><img style="width: 200px;" src="' . LIQPAY_PLUGIN_URL . 'img/logo_liqpay_for_white.svg"></p>',
-                'default' => 'yes'
+            'logo' => array(
+                'title'       => __( 'Logo at checkout', 'mrkv-liqpay-extended' ),
+                'type'        => 'select',
+                'options'     => array(
+                    ''      => __( 'No logo', 'mrkv-liqpay-extended' ),
+                    'light' => __( 'For a light background', 'mrkv-liqpay-extended' ),
+                    'dark'  => __( 'For a dark background', 'mrkv-liqpay-extended' ),
+                    'icon'  => __( 'Icon only', 'mrkv-liqpay-extended' ),
+                ),
+                'description' => __( 'Shown next to the payment method name.', 'mrkv-liqpay-extended' ),
+                # Until the shop saves this field, the choice it made with the old logo fields
+                'default'     => $this->legacy_logo_variant(),
+                'desc_tip'    => true,
             ),
-            'liqpay_image_type_white' => array(
-                'title' => '',
-                'type' => 'checkbox',
-                'label' => __( 'For black background', 'mrkv-liqpay-extended' ) . '<span></span><p style="background: #676767; padding: 20px; border-radius: 10px;"><img style="width: 200px;" src="' . LIQPAY_PLUGIN_URL . 'img/logo_liqpay_for_black.svg"></p>',
-                'default' => 'no'
-            ),
-            'liqpay_image_type_mini' => array(
-                'title' => '',
-                'type' => 'checkbox',
-                'label' => __( 'Only icon', 'mrkv-liqpay-extended' ) . '<span></span><p style="padding: 20px;"><img style="width: 100px;" src="' . LIQPAY_PLUGIN_URL . 'img/morkva-liqpay-logo.svg"></p>',
-                'default' => 'no'
-            ),
-            'liqpay_image_height' => array(
-                'title' => __( 'Image height(px)', 'mrkv-liqpay-extended' ),
-                'type' => 'number',
-                'label' => '',
-                'default' => ''
-            ),
-            'hide_image' => array(
-                'title' => __( 'Hide logo', 'mrkv-liqpay-extended' ),
-                'type' => 'checkbox',
-                'label' => '<span>' . __( 'If checked, Liqpay logo or custom logo will not be displayed by the payment method title', 'mrkv-liqpay-extended' ) . '</span>',
-                'default' => 'no'
+            'logo_width' => array(
+                'title'             => __( 'Logo width, px', 'mrkv-liqpay-extended' ),
+                'type'              => 'number',
+                'default'           => '100',
+                'custom_attributes' => array(
+                    'min'  => '16',
+                    'max'  => '200',
+                    'step' => '1',
+                ),
             ),
             'url_liqpay_img' => array(
                 'title'       => __( 'Custom logo url', 'mrkv-liqpay-extended' ),
                 'type'        => 'text',
                 'desc_tip'    => true,
-                'description' => __( 'Enter full url to image', 'mrkv-liqpay-extended' ),
+                'description' => __( 'Full URL of your own image: shown instead of the LiqPay logo chosen above.', 'mrkv-liqpay-extended' ),
                 'default'     => '',
             ),
             'liqpay_national_cashback' => array(
@@ -308,82 +302,146 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
     }
 
     /**
-     * Add custom gateway icon
-     * 
+     * Logo next to the method name on the classic checkout (the block checkout takes get_icon_url())
+     *
      * @var string Icon
      * @var string Payment id
      * */
     function morkva_liqpay_gateway_icon( $icon, $id ) 
     {
-        if ( $id === 'morkva-liqpay' && !is_admin() ) 
+        if ( $id !== 'morkva-liqpay' ) 
         {
-            if($this->get_option( 'hide_image' ) == 'no')
-            {
-                $height_btn = '';
-
-                if($this->get_option( 'liqpay_image_height' )  != 'no' && $this->get_option( 'liqpay_image_height' )  != '')
-                {
-                    $height_btn = 'style="width: auto; height: ' . $this->get_option( 'liqpay_image_height' ) . 'px; padding-top: 0.6%;"';
-                }
-                else
-                {
-                    $height_btn = 'style="width: 100%; max-width: 100px; padding-top: 0"';
-                }
-
-                if($this->get_option( 'url_liqpay_img' ))
-                {
-                    return '<img ' . $height_btn . ' src="' . $this->get_option( 'url_liqpay_img' ) . '" > '; 
-                }
-                else
-                {
-                    if($this->get_option( 'liqpay_image_type_black' ) != 'no')
-                    {
-                        return '<img ' . $height_btn . ' src="' . plugins_url( '../img/logo_liqpay_for_white.svg', __FILE__ ) . '" > '; 
-                    }
-                    elseif($this->get_option( 'liqpay_image_type_mini' ) != 'no')
-                    {
-                        return '<img ' . $height_btn . ' src="' . plugins_url( '../img/morkva-liqpay-logo.svg', __FILE__ ) . '" > '; 
-                    }
-                    else
-                    {
-                        return '<img ' . $height_btn . ' src="' . plugins_url( '../img/logo_liqpay_for_black.svg', __FILE__ ) . '" > '; 
-                    }
-                }
-            }
+            return $icon;
         }
-        elseif($id === 'morkva-liqpay' && is_admin())
+
+        if ( is_admin() )
         {
             $admin_url = $this->get_admin_icon_url();
             return '<img src="' . esc_url( $admin_url ) . '" alt="' . esc_attr( $this->title ) . '" style="max-width: 100px; height: auto;" />';
         }
-        
-        return $icon;
+
+        $url = $this->get_icon_url();
+
+        if ( '' === $url )
+        {
+            return '';
+        }
+
+        return '<img class="mrkv-liqpay-logo-checkout" style="' . esc_attr( $this->logo_style() ) . '" src="' . esc_url( $url ) . '" alt="LiqPay" /> ';
     }
 
+    /**
+     * Checkout logo URL, or an empty string when the shop shows none
+     *
+     * @return string
+     */
     public function get_icon_url()
     {
-        if($this->get_option( 'hide_image' ) == 'no')
+        $variant = $this->logo_variant();
+
+        if ( '' === $variant )
         {
-            if($this->get_option( 'url_liqpay_img' ))
-            {
-                return $this->get_option( 'url_liqpay_img' ); 
-            }
-            else
-            {
-                if($this->get_option( 'liqpay_image_type_black' ) != 'no')
-                {
-                    return plugins_url( '../img/logo_liqpay_for_white.svg', __FILE__ ); 
-                }
-                elseif($this->get_option( 'liqpay_image_type_mini' ) != 'no')
-                {
-                    return plugins_url( '../img/morkva-liqpay-logo.svg', __FILE__ ); 
-                }
-                else
-                {
-                    return plugins_url( '../img/logo_liqpay_for_black.svg', __FILE__ ); 
-                }
-            }
+            return '';
         }
+
+        if ( $this->get_option( 'url_liqpay_img' ) )
+        {
+            return (string) $this->get_option( 'url_liqpay_img' );
+        }
+
+        return self::logo_urls()[ $variant ];
+    }
+
+    /**
+     * The LiqPay logos to choose from: variant => URL
+     *
+     * @return array<string,string>
+     */
+    public static function logo_urls()
+    {
+        return array(
+            'light' => LIQPAY_PLUGIN_URL . 'img/logo_liqpay_for_white.svg',
+            'dark'  => LIQPAY_PLUGIN_URL . 'img/logo_liqpay_for_black.svg',
+            'icon'  => LIQPAY_PLUGIN_URL . 'img/morkva-liqpay-logo.svg',
+        );
+    }
+
+    /**
+     * Chosen logo: "light", "dark", "icon" or "" (none)
+     *
+     * @return string
+     */
+    public function logo_variant()
+    {
+        if ( ! isset( $this->settings['logo'] ) )
+        {
+            return $this->legacy_logo_variant();
+        }
+
+        $variant = (string) $this->settings['logo'];
+
+        return isset( self::logo_urls()[ $variant ] ) ? $variant : '';
+    }
+
+    /**
+     * The logo the old fields (before 1.1.0) chose: "Hide logo", then the first checked style
+     *
+     * @return string
+     */
+    public function legacy_logo_variant()
+    {
+        $old = (array) get_option( 'woocommerce_morkva-liqpay_settings', array() );
+
+        if ( isset( $old['hide_image'] ) && 'yes' === $old['hide_image'] )
+        {
+            return '';
+        }
+
+        if ( ! isset( $old['liqpay_image_type_black'] ) || 'no' !== $old['liqpay_image_type_black'] )
+        {
+            return 'light';
+        }
+
+        if ( isset( $old['liqpay_image_type_mini'] ) && 'no' !== $old['liqpay_image_type_mini'] )
+        {
+            return 'icon';
+        }
+
+        return 'dark';
+    }
+
+    /**
+     * Inline size of the checkout logo: the width chosen, or the old height / 100 px until the shop saves
+     *
+     * @return string
+     */
+    public function logo_style()
+    {
+        if ( isset( $this->settings['logo'] ) )
+        {
+            return 'width:' . $this->logo_width() . 'px;max-width:100%;height:auto;display:inline-block;vertical-align:middle;';
+        }
+
+        $height = (string) $this->get_option( 'liqpay_image_height' );
+
+        if ( '' !== $height && 'no' !== $height )
+        {
+            return 'width:auto;height:' . absint( $height ) . 'px;padding-top:0.6%;';
+        }
+
+        return 'width:100%;max-width:100px;padding-top:0;';
+    }
+
+    /**
+     * Checkout logo width in pixels, 16–200
+     *
+     * @return int
+     */
+    public function logo_width()
+    {
+        $width = (int) $this->get_option( 'logo_width', 100 );
+
+        return $width ? max( 16, min( 200, $width ) ) : 100;
     }
 
     /**

@@ -54,3 +54,28 @@ tr:has(#woocommerce_morkva-liqpay-prepay_liqpay_image_type_black) th, tr:has(#wo
 @media(max-width: 768px){
     .morkva-settings-wrapper{flex-direction: column;}
 }
+/* Checkout logo preview next to its select (js/admin/admin-mrkv-liqpay.js). */
+.mrkv-liqpay-logo-preview {
+	display: inline-flex;
+	align-items: center;
+	margin-left: 10px;
+	padding: 8px 10px;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	background: #fff;
+	vertical-align: middle;
+}
+
+.mrkv-liqpay-logo-preview.is-dark {
+	background: #1d2327;
+}
+
+.mrkv-liqpay-logo-preview[hidden] {
+	display: none;
+}
+
+.mrkv-liqpay-logo-preview img {
+	display: block;
+	max-width: 200px;
+	height: auto;
+}
