@@ -1,6 +1,5 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit;
-use Automattic\WooCommerce\Internal\DataStores\Orders\CustomOrdersTableController;
 use Automattic\WooCommerce\Utilities\OrderUtil;
 
 # Check if class exist
@@ -237,133 +236,33 @@ if (!class_exists('MRKV_LIQPAY_ORDERS'))
 		}
 
 		/**
-	     * Generating meta boxes
+	     * "LiqPay" box on the order screen (HPOS and posts), for orders paid with LiqPay
 	     *
-	     * @since 1.0.0
+	     * @param string $post_type Screen id
+	     * @param WP_Post|WC_Order $post Order or its post
 	     */
 	    public function mrkv_liqpay_add_meta_boxes($post_type, $post)
 	    {
-			if ( ! class_exists( 'WooCommerce' ) ) {
+			if ( ! function_exists( 'wc_get_order' ) ) {
 				return;
 			}
 
-	    	# Check hpos
-	        if(class_exists( CustomOrdersTableController::class )){
-	            $screen = wc_get_container()->get( CustomOrdersTableController::class )->custom_orders_table_usage_is_enabled()
-	            ? wc_get_page_screen_id( 'shop-order' )
-	            : 'shop_order';
-	        }
-	        else{
-	            $screen = 'shop_order';
-	        }
+			$order_screen = function_exists( 'wc_get_page_screen_id' ) ? wc_get_page_screen_id( 'shop-order' ) : 'shop_order';
+			if ( $post_type !== $order_screen && 'shop_order' !== $post_type ) {
+				return;
+			}
 
-	        if ( $post instanceof \WP_Post ) {
-                $order_id = $post->ID;
-            } elseif ( $post instanceof \WC_Order ) {
-                $order_id = $post->get_id();
-            } else {
-                $order_id = false;
-            }
+			$order = $post instanceof \WC_Order ? $post : ( $post instanceof \WP_Post ? wc_get_order( $post->ID ) : false );
+			if ( ! MRKV_LIQPAY_ORDER_BOX::applies( $order ) ) {
+				return;
+			}
 
-	        # Check order id
-	    	if ($order_id) 
-	    	{
-	            # Get order by id
-	            $order = wc_get_order($order_id);
+			add_meta_box( MRKV_LIQPAY_ORDER_BOX::BOX_ID, 'LiqPay', array( 'MRKV_LIQPAY_ORDER_BOX', 'render' ), $post_type, 'side', 'high' );
 
-            	if($order)
-            	{
-            		# Get payment method
-		            $payment_method = $order->get_payment_method();
-
-		            # Check liqpaypay method
-		            if('morkva-liqpay' == $payment_method && $order->get_meta('mrkv_liqpay_accuiring_action') == 'hold')
-		            {
-		            	# Add metabox
-		         		add_meta_box('mrkv_liqpay_hold', __('Liqpay Hold', 'mrkv-liqpay-extended'), array( $this, 'mrkv_liqpay_add_plugin_meta_box' ), $screen, 'side', 'core');   
-		            }
-            	}
-	    	}
-	    }
-
-	    public function mrkv_liqpay_add_plugin_meta_box($post)
-	    {
-	    	if ( $post instanceof \WP_Post ) {
-                $order_id = $post->ID;
-            } elseif ( $post instanceof \WC_Order ) {
-                $order_id = $post->get_id();
-            } else {
-                $order_id = false;
-            }
-
-	    	# Check order id
-	    	if ($order_id) 
-	    	{
-	            # Get order by id
-	            $order = wc_get_order($order_id);
-
-	            if($order)
-	            {
-            		$order_status = $order->get_status();
-			        if ($order_status == 'on-hold') 
-			        {
-			            $finalize_text = __('Finalize', 'mrkv-liqpay-extended');
-				        $cancel_hold_text = __('Cancel hold', 'mrkv-liqpay-extended');
-				        $enter_amount_text = __('Enter amount', 'mrkv-liqpay-extended');
-				        $cancel_text = __('Cancel', 'mrkv-liqpay-extended');
-				        $payment_amount = $order->get_total();
-						$hold_nonce = wp_create_nonce( 'mrkv_liqpay_hold_action' );
-		        		?>
-				            <div id="hold_form_container">
-				                <label for="liqpay_amount" class="label-on-top">
-				                    <?php echo esc_attr($enter_amount_text); ?>
-				                </label>
-				                <div class="col-sm">
-				                    <div class="input-group">
-				                        <input type="text" id="liqpay_amount" name="finalization_amount" required="required"
-				                               value="<?php echo esc_attr($payment_amount); ?>"/>
-				                    </div>
-				                </div>
-				                <br/>
-				                <div class="text-left">
-				                    <a class="button button-danger" onclick="jQuery.ajax({
-				                            url: '<?php echo esc_url(admin_url( "admin-ajax.php" )); ?>',
-				                            type: 'POST',
-				                            data: {
-				                            	'action' : 'mrkv_liqpay_cancel_payment_hold',
-				                                'order_id': '<?php echo esc_attr($order_id); ?>',
-												'nonce': '<?php echo esc_js( $hold_nonce ); ?>'
-				                            },
-				                            success: function (response) {
-				                                window.location.reload();
-				                            },
-				                        })"><?php echo esc_attr($cancel_hold_text); ?></a>                                     
-				                
-				                    <a class="button button-primary" onclick="jQuery.ajax({
-				                            url: '<?php echo esc_url(admin_url( "admin-ajax.php" )); ?>',
-				                            type: 'POST',
-				                            data: {
-				                            	'action' : 'mrkv_liqpay_final_payment_hold',
-				                                'order_id': '<?php echo esc_attr($order_id); ?>',
-				                                'finalization_amount': document.getElementById('liqpay_amount').value,
-												'nonce': '<?php echo esc_js( $hold_nonce ); ?>'
-				                            },
-				                            success: function (response) {
-				                                window.location.reload();
-				                            },
-				                        })"><?php echo esc_attr($finalize_text); ?></a>
-				                </div>
-				                <div>
-				                	<?php echo esc_html__('Holding period is 30 days','mrkv-liqpay-extended'); ?></div>
-				            </div>
-		        		<?php
-			        }
-			        else
-			        {
-			        	echo esc_html__('Hold is not applied to the order.','mrkv-liqpay-extended');
-			        }
-	            }
-	        }
+			# Meta boxes are added before the admin header prints the styles, so this still lands in <head>
+			wp_enqueue_style( 'mrkv-liqpay-order', LIQPAY_PLUGIN_URL . 'css/morkva-liqpay-order.css', array(), LIQPAY_VERSION );
+			wp_enqueue_script( 'mrkv-liqpay-order', LIQPAY_PLUGIN_URL . 'js/admin/mrkv-liqpay-order-box.js', array(), LIQPAY_VERSION, true );
+			wp_localize_script( 'mrkv-liqpay-order', 'MrkvLiqpayOrder', array( 'ajaxUrl' => admin_url( 'admin-ajax.php' ) ) );
 	    }
 
 	    public function mrkv_liqpay_cancel_payment_hold_func()
