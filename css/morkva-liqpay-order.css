@@ -1,0 +1,47 @@
+/* Order screen: morkva mark at the right of the LiqPay box title, before the box arrows. */
+#mrkv-liqpay-payment .hndle::after {
+	content: "";
+	flex: none;
+	width: 44px;
+	height: 16px;
+	margin: 0 4px 0 auto;
+	background: url(../img/morkva-mark.svg) no-repeat right center / contain;
+}
+
+#mrkv-liqpay-payment .mrkv-liqpay-box__details {
+	border: 0;
+}
+
+#mrkv-liqpay-payment .mrkv-liqpay-box__details th,
+#mrkv-liqpay-payment .mrkv-liqpay-box__details td {
+	padding: 4px 6px;
+}
+
+#mrkv-liqpay-payment .mrkv-liqpay-box__details td {
+	word-break: break-all;
+}
+
+.mrkv-liqpay-hold input[type="text"] {
+	width: 100%;
+}
+
+.mrkv-liqpay-hold__buttons {
+	display: flex;
+	gap: 4px;
+}
+
+.mrkv-liqpay-status__result {
+	margin: 6px 0 0;
+}
+
+.mrkv-liqpay-status__result:empty {
+	display: none;
+}
+
+.mrkv-liqpay-status__result.is-ok {
+	color: #00a32a;
+}
+
+.mrkv-liqpay-status__result.is-error {
+	color: #d63638;
+}
