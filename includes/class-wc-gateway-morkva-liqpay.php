@@ -125,6 +125,45 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
     }
 
     /**
+     * Buyer's personal data LiqPay sends back (name, phone, email, IP…): in the log as *** and the last 4 characters
+     */
+    const LOG_MASKED_KEYS = array( 'sender_first_name', 'sender_last_name', 'sender_phone', 'sender_email', 'customer', 'customer_user_id', 'ip', 'sender_card_bin' );
+
+    /**
+     * A copy of a LiqPay answer for the log, personal data masked (LOG_MASKED_KEYS), nested arrays and objects included
+     *
+     * @param mixed $data LiqPay data
+     * @return mixed
+     */
+    public static function mask_for_log( $data )
+    {
+        if ( is_object( $data ) )
+        {
+            $data = get_object_vars( $data );
+        }
+
+        if ( ! is_array( $data ) )
+        {
+            return $data;
+        }
+
+        foreach ( $data as $key => $value )
+        {
+            if ( is_array( $value ) || is_object( $value ) )
+            {
+                $data[ $key ] = self::mask_for_log( $value );
+            }
+            elseif ( in_array( (string) $key, self::LOG_MASKED_KEYS, true ) && is_scalar( $value ) && '' !== (string) $value )
+            {
+                $value        = (string) $value;
+                $data[ $key ] = '***' . ( mb_strlen( $value ) > 4 ? mb_substr( $value, -4 ) : '' );
+            }
+        }
+
+        return $data;
+    }
+
+    /**
      * Initialise Gateway Settings Form Fields
      * 
      */
@@ -606,7 +645,7 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
         $result = $morkva_liqPay->refund($order_id, $amount);
 
         wc_get_logger()->debug(
-            "--- Liqpay Refund ---\nOrder: " . $order_id . "\nAmount: " . $amount . "\nAnswer: " . wp_json_encode($result, JSON_UNESCAPED_UNICODE),
+            "--- Liqpay Refund ---\nOrder: " . $order_id . "\nAmount: " . $amount . "\nAnswer: " . wp_json_encode(self::mask_for_log($result), JSON_UNESCAPED_UNICODE),
             array( 'source' => 'mrkv-liqpay-extended' )
         );
 
@@ -685,8 +724,15 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
         $logger = wc_get_logger();
         $context = array( 'source' => 'mrkv-liqpay-extended' );
 
+        # data is the base64 of the parsed body logged below (masked there); the raw copy would carry the buyer's data
+        $log_post = self::mask_for_log(wp_unslash($_POST));
+        if(isset($log_post['data']) && is_string($log_post['data']))
+        {
+            $log_post['data'] = '[base64, ' . strlen($log_post['data']) . ' chars]';
+        }
+
         $log_message = "--- Liqpay Callback ---\n";
-        $log_message .= "Body: " . wp_json_encode($_POST, JSON_UNESCAPED_UNICODE) . "\n";
+        $log_message .= "Body: " . wp_json_encode($log_post, JSON_UNESCAPED_UNICODE) . "\n";
         $log_message .= "------------------------";
 
         $logger->debug( $log_message, $context );
@@ -714,7 +760,7 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
             $parsed_data = json_decode(base64_decode($data)); 
 
             $log_message = "--- Liqpay Callback Parsed ---\n";
-            $log_message .= "Body: " . wp_json_encode($parsed_data, JSON_UNESCAPED_UNICODE) . "\n";
+            $log_message .= "Body: " . wp_json_encode(self::mask_for_log($parsed_data), JSON_UNESCAPED_UNICODE) . "\n";
             $log_message .= "------------------------";
 
             $logger->debug( $log_message, $context );
