@@ -29,3 +29,19 @@
 	display: flex;
 	gap: 4px;
 }
+
+.mrkv-liqpay-status__result {
+	margin: 6px 0 0;
+}
+
+.mrkv-liqpay-status__result:empty {
+	display: none;
+}
+
+.mrkv-liqpay-status__result.is-ok {
+	color: #00a32a;
+}
+
+.mrkv-liqpay-status__result.is-error {
+	color: #d63638;
+}
