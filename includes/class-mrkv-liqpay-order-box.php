@@ -271,13 +271,18 @@ if ( ! class_exists( 'MRKV_LIQPAY_ORDER_BOX' ) ) {
 				);
 			}
 
-			$before = (string) $order->get_meta( 'mrkv_liqpay_payment_status' );
+			$before        = (string) $order->get_meta( 'mrkv_liqpay_payment_status' );
+			$order_status  = $order->get_status();
 
 			# The same state again: the callback already applied it, nothing new to note
 			if ( $state !== $before ) {
 				$answer['order_id'] = $order->get_id();
 				$gateway->mrkv_liqpay_apply_payment( json_decode( wp_json_encode( $answer ) ) );
 			}
+
+			# Reload only when the order itself changed: otherwise the answer under the button would be lost
+			$after  = wc_get_order( $order->get_id() );
+			$reload = $after && $after->get_status() !== $order_status;
 
 			if ( in_array( $state, self::PAID_STATES, true ) ) {
 				$message = 'hold_wait' === $state ? __( 'LiqPay: the payment is on hold.', 'mrkv-liqpay-extended' ) : __( 'LiqPay: paid.', 'mrkv-liqpay-extended' );
@@ -286,13 +291,19 @@ if ( ! class_exists( 'MRKV_LIQPAY_ORDER_BOX' ) ) {
 				/* translators: %s: LiqPay payment status */
 				$message = sprintf( __( 'LiqPay: the payment was not completed (%s).', 'mrkv-liqpay-extended' ), $state );
 				$tone    = 'error';
+			} elseif ( 'try_again' === $state ) {
+				# A declined card (sandbox 4000…0002: err_code "limit"): no callback comes, the order waits for another try
+				$reason  = isset( $answer['err_description'] ) && is_scalar( $answer['err_description'] ) ? (string) $answer['err_description'] : (string) ( $answer['err_code'] ?? '' );
+				/* translators: %s: LiqPay error description */
+				$message = sprintf( __( 'LiqPay: the payment did not go through (%s); the buyer can try again.', 'mrkv-liqpay-extended' ), $reason );
+				$tone    = 'error';
 			} else {
 				/* translators: %s: LiqPay payment status */
 				$message = sprintf( __( 'LiqPay: payment in progress (%s).', 'mrkv-liqpay-extended' ), $state );
 				$tone    = '';
 			}
 
-			wp_send_json_success( array( 'message' => $message, 'tone' => $tone, 'reload' => $state !== $before ) );
+			wp_send_json_success( array( 'message' => $message, 'tone' => $tone, 'reload' => $reload ) );
 		}
 
 		/**
