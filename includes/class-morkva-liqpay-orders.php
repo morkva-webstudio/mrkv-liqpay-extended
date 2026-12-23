@@ -257,7 +257,7 @@ if (!class_exists('MRKV_LIQPAY_ORDERS'))
 				return;
 			}
 
-			add_meta_box( MRKV_LIQPAY_ORDER_BOX::BOX_ID, 'LiqPay', array( 'MRKV_LIQPAY_ORDER_BOX', 'render' ), $post_type, 'side', 'high' );
+			add_meta_box( MRKV_LIQPAY_ORDER_BOX::BOX_ID, 'LiqPay', array( 'MRKV_LIQPAY_ORDER_BOX', 'render' ), $post_type, 'side', 'default' );
 
 			# Meta boxes are added before the admin header prints the styles, so this still lands in <head>
 			wp_enqueue_style( 'mrkv-liqpay-order', LIQPAY_PLUGIN_URL . 'css/morkva-liqpay-order.css', array(), LIQPAY_VERSION );
