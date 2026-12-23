@@ -257,7 +257,11 @@ if (!class_exists('MRKV_LIQPAY_ORDERS'))
 				return;
 			}
 
-			add_meta_box( MRKV_LIQPAY_ORDER_BOX::BOX_ID, 'LiqPay', array( 'MRKV_LIQPAY_ORDER_BOX', 'render' ), $post_type, 'side', 'default' );
+			# Second in the side column, under WooCommerce's "Order actions": "high" does that for a fresh
+			# layout; an admin who has dragged boxes has a saved order without this box, and WordPress
+			# would put it above (high) or below (default) all of it — so it is placed there on the fly.
+			add_meta_box( MRKV_LIQPAY_ORDER_BOX::BOX_ID, 'LiqPay', array( 'MRKV_LIQPAY_ORDER_BOX', 'render' ), $post_type, 'side', 'high' );
+			add_filter( 'get_user_option_meta-box-order_' . $post_type, array( 'MRKV_LIQPAY_ORDER_BOX', 'place_in_saved_order' ) );
 
 			# Meta boxes are added before the admin header prints the styles, so this still lands in <head>
 			wp_enqueue_style( 'mrkv-liqpay-order', LIQPAY_PLUGIN_URL . 'css/morkva-liqpay-order.css', array(), LIQPAY_VERSION );

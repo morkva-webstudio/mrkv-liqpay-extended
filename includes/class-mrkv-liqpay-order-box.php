@@ -119,6 +119,39 @@ if ( ! class_exists( 'MRKV_LIQPAY_ORDER_BOX' ) ) {
 		}
 
 		/**
+		 * A saved box order (the admin dragged boxes) that does not know this box yet gets it right under
+		 * "Order actions". Nothing is written: once the admin
+		 * moves the box, WordPress saves it and that order is kept as it is.
+		 *
+		 * @param mixed $order Saved order: context => comma-separated box ids, or false.
+		 * @return mixed
+		 */
+		public static function place_in_saved_order( $order ) {
+			if ( ! is_array( $order ) ) {
+				return $order;
+			}
+
+			foreach ( $order as $ids ) {
+				if ( in_array( self::BOX_ID, explode( ',', (string) $ids ), true ) ) {
+					return $order;
+				}
+			}
+
+			$side = isset( $order['side'] ) && '' !== $order['side'] ? explode( ',', (string) $order['side'] ) : array();
+			$at   = array_search( 'woocommerce-order-actions', $side, true );
+
+			# "Order actions" is not in the saved side order: it stays "high", and so does this box after it
+			if ( false === $at ) {
+				return $order;
+			}
+
+			array_splice( $side, $at + 1, 0, self::BOX_ID );
+			$order['side'] = implode( ',', $side );
+
+			return $order;
+		}
+
+		/**
 		 * Finalize (the whole amount or less) or cancel the hold: actions mrkv_liqpay_final_payment_hold /
 		 * mrkv_liqpay_cancel_payment_hold, js/admin/mrkv-liqpay-order-box.js.
 		 *
