@@ -153,14 +153,69 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
             {
                 $data[ $key ] = self::mask_for_log( $value );
             }
-            elseif ( in_array( (string) $key, self::LOG_MASKED_KEYS, true ) && is_scalar( $value ) && '' !== (string) $value )
+            elseif ( in_array( (string) $key, self::LOG_MASKED_KEYS, true ) )
             {
-                $value        = (string) $value;
-                $data[ $key ] = '***' . ( mb_strlen( $value ) > 4 ? mb_substr( $value, -4 ) : '' );
+                $data[ $key ] = self::mask_value( $value );
             }
         }
 
         return $data;
+    }
+
+    /**
+     * One personal value for the log: *** and its last 4 characters (shorter ones: *** only)
+     *
+     * @param mixed $value Value
+     * @return mixed
+     */
+    public static function mask_value( $value )
+    {
+        if ( ! is_scalar( $value ) || '' === (string) $value )
+        {
+            return $value;
+        }
+
+        $value = (string) $value;
+
+        return '***' . ( mb_strlen( $value ) > 4 ? mb_substr( $value, -4 ) : '' );
+    }
+
+    /**
+     * The payment request for the log: the buyer's name a description template put into the description, masked
+     *
+     * @param array    $request Payment request
+     * @param WC_Order $order   Order
+     * @return array
+     */
+    public static function request_for_log( $request, $order )
+    {
+        $request = self::mask_for_log( $request );
+
+        if ( isset( $request['description'] ) && is_string( $request['description'] ) )
+        {
+            foreach ( array( $order->get_billing_first_name(), $order->get_billing_last_name() ) as $name )
+            {
+                if ( is_string( $name ) && '' !== $name )
+                {
+                    $request['description'] = str_replace( $name, self::mask_value( $name ), $request['description'] );
+                }
+            }
+        }
+
+        return $request;
+    }
+
+    /**
+     * The payment link for the log: its data is the request in base64 (logged masked next to it)
+     *
+     * @param string $url LiqPay checkout link
+     * @return string
+     */
+    public static function link_for_log( $url )
+    {
+        return (string) preg_replace_callback( '/([?&]data=)([^&]*)/', function ( $m ) {
+            return $m[1] . '[base64, ' . strlen( rawurldecode( $m[2] ) ) . ' chars]';
+        }, (string) $url );
     }
 
     /**
@@ -515,9 +570,9 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
         $context = array( 'source' => 'mrkv-liqpay-extended' );
 
         $log_message = "--- Liqpay Request ---\n";
-        $log_message .= "Body: " . wp_json_encode($arrayData, JSON_UNESCAPED_UNICODE) . "\n";
+        $log_message .= "Body: " . wp_json_encode(self::request_for_log($arrayData, $order), JSON_UNESCAPED_UNICODE) . "\n";
         
-        $log_message .= "Answer: " . wp_json_encode($url, JSON_UNESCAPED_UNICODE) . "\n";
+        $log_message .= "Answer: " . wp_json_encode(self::link_for_log($url), JSON_UNESCAPED_UNICODE) . "\n";
         $log_message .= "------------------------";
 
         $logger->debug( $log_message, $context );
