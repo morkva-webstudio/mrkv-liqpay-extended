@@ -250,7 +250,7 @@ if ( ! class_exists( 'MRKV_LIQPAY_ORDER_BOX' ) ) {
 			$state  = isset( $answer['status'] ) && is_string( $answer['status'] ) ? $answer['status'] : '';
 
 			wc_get_logger()->debug(
-				'--- Liqpay Status (admin) ---' . "\nOrder: " . $order->get_id() . "\nAnswer: " . wp_json_encode( $answer, JSON_UNESCAPED_UNICODE ),
+				'--- Liqpay Status (admin) ---' . "\nOrder: " . $order->get_id() . "\nAnswer: " . wp_json_encode( array_intersect_key( (array) $answer, array_flip( array( 'result', 'status', 'err_code', 'err_description', 'error', 'action', 'payment_id', 'liqpay_order_id', 'paytype', 'amount', 'currency' ) ) ), JSON_UNESCAPED_UNICODE ), // no buyer data in the log
 				array( 'source' => 'mrkv-liqpay-extended' )
 			);
 
