@@ -74,8 +74,10 @@ if ( ! class_exists( 'MRKV_LIQPAY_SIDEBAR' ) ) {
 				<div class="mrkv-liqpay-sidebar__card">
 					<h3><?php esc_html_e( 'Check out the Pro version', 'mrkv-liqpay-extended' ); ?></h3>
 					<ul class="mrkv-liqpay-sidebar__features">
-						<li><span class="dashicons dashicons-yes" aria-hidden="true"></span><?php esc_html_e( 'Pay by Parts', 'mrkv-liqpay-extended' ); ?></li>
-						<li><span class="dashicons dashicons-yes" aria-hidden="true"></span><?php esc_html_e( 'Prepay', 'mrkv-liqpay-extended' ); ?></li>
+						<li><span class="dashicons dashicons-yes" aria-hidden="true"></span><?php esc_html_e( 'Built-in LiqPay fiscal receipts (PRRO)', 'mrkv-liqpay-extended' ); ?></li>
+						<li><span class="dashicons dashicons-yes" aria-hidden="true"></span><?php esc_html_e( 'PrivatBank payment by installments', 'mrkv-liqpay-extended' ); ?></li>
+						<li><span class="dashicons dashicons-yes" aria-hidden="true"></span><?php esc_html_e( 'Prepayment by card, the rest on delivery', 'mrkv-liqpay-extended' ); ?></li>
+						<li><span class="dashicons dashicons-yes" aria-hidden="true"></span><?php esc_html_e( 'Prepayment receipts in Checkbox', 'mrkv-liqpay-extended' ); ?></li>
 						<li><?php esc_html_e( 'and more', 'mrkv-liqpay-extended' ); ?></li>
 					</ul>
 					<a class="button button-primary" href="<?php echo esc_url( self::utm( self::PRO_URL ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Buy the Pro version', 'mrkv-liqpay-extended' ); ?></a>
