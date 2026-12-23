@@ -20,6 +20,15 @@ if ( ! class_exists( 'MRKV_LIQPAY_ORDER_BOX' ) ) {
 
 		const BOX_ID = 'mrkv-liqpay-payment';
 
+		/** AJAX action and nonce of "Check payment status". */
+		const STATUS_ACTION = 'mrkv_liqpay_admin_status';
+
+		/** LiqPay states the callback treats as paid or held. */
+		const PAID_STATES = array( 'success', 'sandbox', 'hold_wait', 'wait_secure' );
+
+		/** LiqPay states the callback treats as a failed payment. */
+		const FAILED_STATES = array( 'failure', 'error', 'reversed', 'expired' );
+
 		/**
 		 * Rows shown, in order: meta key => label.
 		 *
@@ -115,6 +124,8 @@ if ( ! class_exists( 'MRKV_LIQPAY_ORDER_BOX' ) ) {
 
 			if ( self::is_held( $order ) ) {
 				self::hold_controls( $order );
+			} else {
+				self::status_button( $order );
 			}
 		}
 
@@ -176,6 +187,108 @@ if ( ! class_exists( 'MRKV_LIQPAY_ORDER_BOX' ) ) {
 			$order['side'] = implode( ',', $side );
 
 			return $order;
+		}
+
+		/**
+		 * "Check payment status" for an unpaid order the buyer was sent to LiqPay with (mrkv-liqpay-order-box.js).
+		 *
+		 * @param WC_Order $order Order.
+		 */
+		public static function status_button( $order ) {
+			if ( $order->is_paid() || '' === (string) $order->get_meta( 'mrkv_liqpay_accuiring_action' ) ) {
+				return;
+			}
+
+			printf(
+				'<div class="mrkv-liqpay-status"><button type="button" class="button" data-mrkv-order="%1$s" data-mrkv-nonce="%2$s">%3$s</button><p class="mrkv-liqpay-status__result" aria-live="polite"></p></div>',
+				esc_attr( (string) $order->get_id() ),
+				esc_attr( wp_create_nonce( self::STATUS_ACTION ) ),
+				esc_html__( 'Check payment status', 'mrkv-liqpay-extended' )
+			);
+		}
+
+		/**
+		 * AJAX: asks LiqPay for the payment state of the order and applies it the way the callback does
+		 * (WC_Gateway_Morkva_Liqpay::mrkv_liqpay_apply_payment()). Answer: message, tone, reload.
+		 */
+		public static function admin_status() {
+			check_ajax_referer( self::STATUS_ACTION, 'nonce' );
+
+			if ( ! current_user_can( 'edit_shop_orders' ) ) {
+				wp_send_json_error( array( 'message' => __( 'You do not have permission to edit orders.', 'mrkv-liqpay-extended' ) ), 403 );
+			}
+
+			$order_id = isset( $_POST['order_id'] ) ? absint( wp_unslash( $_POST['order_id'] ) ) : 0;
+			$order    = $order_id ? wc_get_order( $order_id ) : false;
+
+			if ( ! self::applies( $order ) ) {
+				wp_send_json_error( array( 'message' => __( 'This order is not paid with LiqPay.', 'mrkv-liqpay-extended' ) ), 404 );
+			}
+
+			if ( $order->is_paid() ) {
+				wp_send_json_success( array( 'message' => __( 'The order is already paid.', 'mrkv-liqpay-extended' ), 'tone' => 'ok', 'reload' => false ) );
+			}
+
+			# All registered methods, not only the available ones: the order stays even if its method is turned off
+			$gateways = WC()->payment_gateways()->payment_gateways();
+			$gateway  = $gateways['morkva-liqpay'] ?? null;
+
+			if ( ! $gateway ) {
+				wp_send_json_error( array( 'message' => __( 'LiqPay is not set up.', 'mrkv-liqpay-extended' ) ) );
+			}
+
+			require_once LIQPAY_PLUGIN_PATH . 'includes/classes/MorkvaLiqPay.php';
+			$keys = $gateway->get_keys_access();
+
+			try {
+				$liqpay = new MorkvaLiqPay( $keys['public_key'], $keys['private_key'] );
+			} catch ( InvalidArgumentException $e ) {
+				wp_send_json_error( array( 'message' => $e->getMessage() ) );
+			}
+
+			$answer = $liqpay->status( $order->get_id() );
+			$state  = isset( $answer['status'] ) && is_string( $answer['status'] ) ? $answer['status'] : '';
+
+			wc_get_logger()->debug(
+				'--- Liqpay Status (admin) ---' . "\nOrder: " . $order->get_id() . "\nAnswer: " . wp_json_encode( $answer, JSON_UNESCAPED_UNICODE ),
+				array( 'source' => 'mrkv-liqpay-extended' )
+			);
+
+			# No payment for this order at LiqPay: the buyer left the payment page; nothing to change
+			if ( '' === $state || ( isset( $answer['err_code'] ) && 'payment_not_found' === $answer['err_code'] ) ) {
+				$reason = isset( $answer['error'] ) && is_scalar( $answer['error'] ) ? (string) $answer['error'] : (string) ( $answer['err_code'] ?? '' );
+				wp_send_json_success(
+					array(
+						/* translators: %s: LiqPay error code or description */
+						'message' => '' === $reason || 'payment_not_found' === $reason ? __( 'LiqPay: the buyer has not paid yet.', 'mrkv-liqpay-extended' ) : sprintf( __( 'LiqPay did not answer: %s', 'mrkv-liqpay-extended' ), $reason ),
+						'tone'    => '' === $reason || 'payment_not_found' === $reason ? '' : 'error',
+						'reload'  => false,
+					)
+				);
+			}
+
+			$before = (string) $order->get_meta( 'mrkv_liqpay_payment_status' );
+
+			# The same state again: the callback already applied it, nothing new to note
+			if ( $state !== $before ) {
+				$answer['order_id'] = $order->get_id();
+				$gateway->mrkv_liqpay_apply_payment( json_decode( wp_json_encode( $answer ) ) );
+			}
+
+			if ( in_array( $state, self::PAID_STATES, true ) ) {
+				$message = 'hold_wait' === $state ? __( 'LiqPay: the payment is on hold.', 'mrkv-liqpay-extended' ) : __( 'LiqPay: paid.', 'mrkv-liqpay-extended' );
+				$tone    = 'ok';
+			} elseif ( in_array( $state, self::FAILED_STATES, true ) ) {
+				/* translators: %s: LiqPay payment status */
+				$message = sprintf( __( 'LiqPay: the payment was not completed (%s).', 'mrkv-liqpay-extended' ), $state );
+				$tone    = 'error';
+			} else {
+				/* translators: %s: LiqPay payment status */
+				$message = sprintf( __( 'LiqPay: payment in progress (%s).', 'mrkv-liqpay-extended' ), $state );
+				$tone    = '';
+			}
+
+			wp_send_json_success( array( 'message' => $message, 'tone' => $tone, 'reload' => $state !== $before ) );
 		}
 
 		/**

@@ -358,11 +358,22 @@ class MorkvaLiqPay
     }
 
     /**
+     * Payment state of an order (LiqPay "status" action): the same fields as the callback data
+     *
+     * @param int|string $order_id Order id sent to LiqPay
+     * @return array LiqPay answer, or array with the key "error" if the request failed or there is no payment
+     */
+    public function status($order_id)
+    {
+        return $this->api_request('status', $order_id, null);
+    }
+
+    /**
      * Send a signed request to the LiqPay API
      *
      * @param string $action LiqPay action
      * @param int|string $order_id Order id sent to LiqPay
-     * @param float|string $amount Amount
+     * @param float|string|null $amount Amount, null for an action without one
      * @return array LiqPay answer, or array with the key "error" if the request failed
      */
     private function api_request($action, $order_id, $amount)
@@ -376,6 +387,10 @@ class MorkvaLiqPay
             'order_id'   => $order_id,
             'amount'     => $amount
         );
+
+        if (null === $amount) {
+            unset($data_array['amount']);
+        }
 
         $json_data = json_encode($data_array);
         $data = base64_encode($json_data);
