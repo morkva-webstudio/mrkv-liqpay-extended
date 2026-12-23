@@ -1,8 +1,8 @@
 ( function () {
-	// Live preview of the checkout logo next to its select: variant, background and width.
+	// Live preview of the checkout logo next to its select: variant, background and height.
 	const cfg = window.MrkvLiqpayAdmin || {};
 	const logoSelect = document.getElementById( 'woocommerce_morkva-liqpay_logo' );
-	const logoWidth = document.getElementById( 'woocommerce_morkva-liqpay_logo_width' );
+	const logoHeight = document.getElementById( 'woocommerce_morkva-liqpay_logo_height' );
 
 	if ( ! logoSelect || ! cfg.logos ) {
 		return;
@@ -17,18 +17,18 @@
 
 	const update = () => {
 		const variant = logoSelect.value;
-		const width = Math.min( 200, Math.max( 16, parseInt( logoWidth && logoWidth.value, 10 ) || 100 ) );
+		const height = Math.min( 80, Math.max( 12, parseInt( logoHeight && logoHeight.value, 10 ) || 24 ) );
 		preview.hidden = ! cfg.logos[ variant ];
 		preview.classList.toggle( 'is-dark', 'dark' === variant );
 		if ( cfg.logos[ variant ] ) {
 			img.src = cfg.logos[ variant ];
-			img.style.width = width + 'px';
+			img.style.height = height + 'px';
 		}
 	};
 
 	logoSelect.addEventListener( 'change', update );
-	if ( logoWidth ) {
-		logoWidth.addEventListener( 'input', update );
+	if ( logoHeight ) {
+		logoHeight.addEventListener( 'input', update );
 	}
 	update();
 } )();

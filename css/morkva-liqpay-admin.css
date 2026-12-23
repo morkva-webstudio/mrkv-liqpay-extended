@@ -20,8 +20,8 @@
 
 .mrkv-liqpay-logo-preview img {
 	display: block;
-	max-width: 200px;
-	height: auto;
+	max-width: 400px;
+	width: auto;
 }
 
 label[for="woocommerce_morkva-liqpay_liqpay_image_type_black"],

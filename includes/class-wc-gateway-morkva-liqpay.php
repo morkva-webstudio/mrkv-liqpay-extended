@@ -227,13 +227,14 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
                 'default'     => $this->legacy_logo_variant(),
                 'desc_tip'    => true,
             ),
-            'logo_width' => array(
-                'title'             => __( 'Logo width, px', 'mrkv-liqpay-extended' ),
+            'logo_height' => array(
+                'title'             => __( 'Logo height, px', 'mrkv-liqpay-extended' ),
                 'type'              => 'number',
-                'default'           => '100',
+                # One standard height for the payment logos of all morkva plugins (Ihor, 2026-12-23)
+                'default'           => '24',
                 'custom_attributes' => array(
-                    'min'  => '16',
-                    'max'  => '200',
+                    'min'  => '12',
+                    'max'  => '80',
                     'step' => '1',
                 ),
             ),
@@ -411,7 +412,7 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
     }
 
     /**
-     * Inline size of the checkout logo: the width chosen, or the old height / 100 px until the shop saves
+     * Inline size of the checkout logo: the height chosen, or the old height / 100 px wide until the shop saves
      *
      * @return string
      */
@@ -419,7 +420,7 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
     {
         if ( isset( $this->settings['logo'] ) )
         {
-            return 'width:' . $this->logo_width() . 'px;max-width:100%;height:auto;display:inline-block;vertical-align:middle;';
+            return 'height:' . $this->logo_height() . 'px;width:auto;max-width:100%;display:inline-block;vertical-align:middle;';
         }
 
         $height = (string) $this->get_option( 'liqpay_image_height' );
@@ -433,15 +434,15 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
     }
 
     /**
-     * Checkout logo width in pixels, 16–200
+     * Checkout logo height in pixels, 12–80 (24 by default)
      *
      * @return int
      */
-    public function logo_width()
+    public function logo_height()
     {
-        $width = (int) $this->get_option( 'logo_width', 100 );
+        $height = (int) $this->get_option( 'logo_height', 24 );
 
-        return $width ? max( 16, min( 200, $width ) ) : 100;
+        return $height ? max( 12, min( 80, $height ) ) : 24;
     }
 
     /**

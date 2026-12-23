@@ -85,7 +85,7 @@ final class WC_Gateway_Morkva_Liqpay_Blocks extends AbstractPaymentMethodType
             'description' => $this->gateway->description,
             'icon' => $this->gateway->get_icon_url(),
             # Width chosen in the settings; 0 keeps the old look (natural size) until the shop saves them
-            'icon_width' => isset( $this->gateway->settings['logo'] ) ? $this->gateway->logo_width() : 0
+            'icon_height' => isset( $this->gateway->settings['logo'] ) ? $this->gateway->logo_height() : 0
         );
 
         # Return payment data
