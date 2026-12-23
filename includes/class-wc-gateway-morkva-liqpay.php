@@ -897,6 +897,18 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
                    $message .= ' ' . __('authcode_debit:  ', 'mrkv-liqpay-extended') . $parsed_data->authcode_debit . '<br>';
                 }
 
+                # LiqPay payment ID — the order's transaction ID: the payment is found by it in the LiqPay cabinet
+                if(isset($parsed_data->payment_id) && is_scalar($parsed_data->payment_id) && '' !== (string) $parsed_data->payment_id && !$order->get_transaction_id())
+                {
+                    $order->set_transaction_id( (string) $parsed_data->payment_id );
+                }
+
+                # How the buyer paid: card, privat24, apay, gpay, …
+                if(isset($parsed_data->paytype) && is_scalar($parsed_data->paytype) && '' !== (string) $parsed_data->paytype && !$order->get_meta('_mrkv_liqpay_paytype'))
+                {
+                    $order->update_meta_data( '_mrkv_liqpay_paytype', sanitize_key( (string) $parsed_data->paytype ) );
+                }
+
                 // Save the order.
                 $order->save();
 
