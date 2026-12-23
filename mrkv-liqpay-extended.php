@@ -41,11 +41,8 @@ define( 'LIQPAY_PLUGIN_NAME', plugin_basename( __DIR__ ) );
 # Activation woocommerce check
 register_activation_hook(__FILE__, 'mrkv_liqpay_check_woocommerce_installed');
 
-# Include liqpay to menu Wordpress
-require_once plugin_dir_path(__FILE__) . 'includes/class-morkva-liqpay-menu.php';
-
-# Create page and show in menu
-new MorkvaLiqpayMenu();
+# "Settings" on the Plugins screen (the plugin has no menu item of its own)
+add_filter('plugin_action_links_' . plugin_basename(__FILE__), 'mrkv_liqpay_action_links');
 
 # Load classes
 add_action('plugins_loaded', 'mrkv_liqpay_extended_init_gateway_class', 11);
@@ -78,6 +75,19 @@ function mrkv_liqpay_styles_and_scripts()
         wp_enqueue_style('admin-mrkv-liqpay', LIQPAY_PLUGIN_URL . '/css/morkva-liqpay-admin.css', array(), LIQPAY_VERSION);
         wp_enqueue_script('admin-mrkv-liqpay', LIQPAY_PLUGIN_URL . '/js/admin/admin-mrkv-liqpay.js', array('jquery'), LIQPAY_VERSION, true);
     }
+}
+
+/**
+ * "Settings" link first in the plugin row on the Plugins screen
+ *
+ * @param array $links Plugin action links
+ * @return array
+ */
+function mrkv_liqpay_action_links($links)
+{
+    $url = admin_url('admin.php?page=wc-settings&tab=checkout&section=morkva-liqpay');
+    array_unshift($links, '<a href="' . esc_url($url) . '">' . esc_html__('Settings', 'mrkv-liqpay-extended') . '</a>');
+    return $links;
 }
 
 function mrkv_liqpay_styles_and_scripts_front()
