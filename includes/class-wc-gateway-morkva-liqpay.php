@@ -98,28 +98,40 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
     }
 
     public function admin_options() {
-        $back_link = admin_url( 'admin.php?page=wc-settings&tab=checkout' );
+        # The method description is a marketing line kept for the payments list, not repeated here
+        MRKV_LIQPAY_SIDEBAR::header( $this->get_method_title() );
         ?>
-        <div class="morkva-settings-wrapper" style="display: flex; justify-content: space-between; align-items: flex-start; margin-top: 20px;">
-            
-            <div class="morkva-settings-main" style="flex: 3;">
-                <h2 class="wc-admin-header">
-                    <small>
-                        <a href="<?php echo esc_url( $back_link ); ?>" aria-label="<?php esc_attr_e( 'Return to payments', 'mrkv-liqpay-extended' ); ?>">
-                            <span class="dashicons dashicons-arrow-left-alt2" aria-hidden="true"></span>
-                        </a>
-                    </small>
-                    <?php echo esc_html( $this->method_title ); ?>
-                </h2>
-
-                <?php echo wp_kses_post( wpautop( $this->method_description ) ); ?>
-                
+        <div class="mrkv-liqpay-settings">
+            <div class="mrkv-liqpay-settings__main">
                 <table class="form-table">
                     <?php $this->generate_settings_html(); ?>
                 </table>
+                <?php $this->help_box(); ?>
             </div>
 
             <?php do_action('mrkv_liqpay_settings_sidebar'); ?>
+        </div>
+        <?php
+    }
+
+    /**
+     * Under the settings: return to the site, callback URL, log — what the shop may need to know or ask for
+     */
+    private function help_box() {
+        ?>
+        <div class="mrkv-liqpay-help">
+            <h3><?php esc_html_e( 'Return to the site after payment', 'mrkv-liqpay-extended' ); ?></h3>
+            <p class="description"><?php esc_html_e( 'After payment, LiqPay shows its result page with a button back to your site. To send buyers to your Thank you page automatically, ask PrivatBank (LiqPay) support to turn on auto redirect for your shop. The plugin already sends the return address — the Thank you page of the order — with every payment.', 'mrkv-liqpay-extended' ); ?></p>
+
+            <h3><?php esc_html_e( 'Callback URL', 'mrkv-liqpay-extended' ); ?></h3>
+            <p><code class="mrkv-liqpay-callback-url"><?php echo esc_html( WC()->api_request_url( 'wc_gateway_morkva_liqpay' ) ); ?></code></p>
+            <p class="description"><?php esc_html_e( 'For information: the plugin sends this address with every payment, so nothing needs to be set in the LiqPay cabinet. LiqPay reports payment results to it; it must stay reachable (not blocked by a firewall or a maintenance mode).', 'mrkv-liqpay-extended' ); ?></p>
+
+            <h3><?php esc_html_e( 'Log', 'mrkv-liqpay-extended' ); ?></h3>
+            <p class="description"><?php
+                /* translators: %s: log source name */
+                echo esc_html( sprintf( __( 'Requests to LiqPay and its callbacks are always written to WooCommerce → Status → Logs, source "%s": there is nothing to turn on. Private keys are never written.', 'mrkv-liqpay-extended' ), 'mrkv-liqpay-extended' ) );
+            ?></p>
         </div>
         <?php
     }
@@ -205,8 +217,47 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
                 'options' => $correct_order_statuses,
                 'default' => 'processing',
             ),
+            'title_test_mode' => array(
+                'title' => __( 'Test mode Settings', 'mrkv-liqpay-extended' ),
+                'type' => 'title',
+                'description' => __( 'To test the method\'s functionality, use test mode', 'mrkv-liqpay-extended' ),
+            ),
+            'test_enabled' => array(
+                'title' => __('Test mode', 'mrkv-liqpay-extended'),
+                'label' => __('Enable', 'mrkv-liqpay-extended'),
+                'type' => 'checkbox',
+                'description' => '',
+                'default' => 'no',
+            ),
+            'test_enabled_admin' => array(
+                'title' => __('Test mode for the administrator', 'mrkv-liqpay-extended'),
+                'label' => __('Enable', 'mrkv-liqpay-extended'),
+                'type' => 'checkbox',
+                'description' => '',
+                'default' => 'no',
+            ),
+            'test_public_key' => array(
+                'title' => __('Test API public_key', 'mrkv-liqpay-extended'),
+                'type' => 'text',
+                'description' => '',
+                'default' => '',
+                'desc_tip' => true,
+                'placeholder' => '',
+            ),
+            'test_private_key' => array(
+                'title' => __('Test API private_key', 'mrkv-liqpay-extended'),
+                'type' => 'text',
+                'description' => '',
+                'default' => '',
+                'desc_tip' => true,
+                'placeholder' => '',
+            ),
+            'title_holds' => array(
+                'title' => __( 'Holds', 'mrkv-liqpay-extended' ),
+                'type'  => 'title',
+            ),
             'use_holds' => array(
-                'title' => __('Holds', 'mrkv-liqpay-extended'),
+                'title' => __('Use holds', 'mrkv-liqpay-extended'),
                 'label' => '<span>' . __( 'Enable', 'mrkv-liqpay-extended' )  . '</span>',
                 'type' => 'checkbox',
                 'default' => 'no',
@@ -281,41 +332,6 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
                 'description' => __( 'Enter Terminal ID', 'mrkv-liqpay-extended' ),
                 'default'     => '',
             ),
-            'title_test_mode' => array(
-                'title' => __( 'Test mode Settings', 'mrkv-liqpay-extended' ),
-                'type' => 'title',
-                'description' => __( 'To test the method\'s functionality, use test mode', 'mrkv-liqpay-extended' ),
-            ),
-            'test_enabled' => array(
-                'title' => __('Test mode', 'mrkv-liqpay-extended'),
-                'label' => __('Enable', 'mrkv-liqpay-extended'),
-                'type' => 'checkbox',
-                'description' => '',
-                'default' => 'no',
-            ),
-            'test_enabled_admin' => array(
-                'title' => __('Test mode for the administrator', 'mrkv-liqpay-extended'),
-                'label' => __('Enable', 'mrkv-liqpay-extended'),
-                'type' => 'checkbox',
-                'description' => '',
-                'default' => 'no',
-            ),
-            'test_public_key' => array(
-                'title' => __('Test API public_key', 'mrkv-liqpay-extended'),
-                'type' => 'text',
-                'description' => '',
-                'default' => '',
-                'desc_tip' => true,
-                'placeholder' => '',
-            ),
-            'test_private_key' => array(
-                'title' => __('Test API private_key', 'mrkv-liqpay-extended'),
-                'type' => 'text',
-                'description' => '',
-                'default' => '',
-                'desc_tip' => true,
-                'placeholder' => '',
-            )
         );
     }
 
@@ -765,190 +781,14 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
                 exit;
             }
 
-            # Get order data
-            $order = wc_get_order($order_id);
-
-            if(!$order_id)
+            if(false === $this->mrkv_liqpay_apply_payment($parsed_data))
             {
                 return;
             }
 
-            if(!$order)
+            # LiqPay waits for an answer only to a completed payment; anything else ends here
+            if(!in_array($status, array('success', 'sandbox', 'hold_wait', 'wait_secure'), true))
             {
-                return;
-            }
-
-            if($order && $status)
-            {
-                $order->update_meta_data( 'mrkv_liqpay_payment_status', $status );
-                update_post_meta( $order_id, 'mrkv_liqpay_payment_status', $status );
-                $order->save();
-            }
-
-            # Check status response 
-            if ($status == 'success' || $status == 'sandbox' || $status == 'hold_wait' || $status == 'wait_secure') 
-            {
-                # LiqPay repeats callbacks: a paid order, or a held order told about the same hold again, is already handled
-                if(!$order->is_paid() && !($status == 'hold_wait' && $order->has_status('on-hold')))
-                {
-                    $message = '';
-
-                    if(isset($parsed_data) && isset($parsed_data->sender_card_mask2) && !$order->get_meta('_mrkv_liqpay_sender_card_mask2'))
-                    {
-                        $order->update_meta_data( '_mrkv_liqpay_sender_card_mask2', $parsed_data->sender_card_mask2 );
-                        update_post_meta( $order_id, '_mrkv_liqpay_sender_card_mask2', $parsed_data->sender_card_mask2 );
-
-
-                        $message .= ' ' . __('sender_card_mask2:  ', 'mrkv-liqpay-extended') . $parsed_data->sender_card_mask2 . '<br>';
-                    }
-
-                    if(isset($parsed_data) && isset($parsed_data->sender_card_type) && !$order->get_meta('_mrkv_liqpay_sender_card_type'))
-                    {
-                        $order->update_meta_data( '_mrkv_liqpay_sender_card_type', $parsed_data->sender_card_type );
-                        update_post_meta( $order_id, '_mrkv_liqpay_sender_card_type', $parsed_data->sender_card_type );
-
-                        $message .= ' ' . __('sender_card_type:  ', 'mrkv-liqpay-extended') . $parsed_data->sender_card_type . '<br>';
-                    }
-
-                    if($this->get_option('national_cashback_merchant_id'))
-                    {
-                        $order->update_meta_data( '_mrkv_liqpay_acq_id', $this->get_option('national_cashback_merchant_id') );
-                        update_post_meta( $order_id, '_mrkv_liqpay_acq_id', $this->get_option('national_cashback_merchant_id') );
-
-                        $message .= ' ' . __('acq_id:  ', 'mrkv-liqpay-extended') . $this->get_option('national_cashback_merchant_id') . '<br>';
-                    }
-                    elseif(isset($parsed_data) && isset($parsed_data->acq_id)  && !$order->get_meta('_mrkv_liqpay_acq_id'))
-                    {
-                        $order->update_meta_data( '_mrkv_liqpay_acq_id', $parsed_data->acq_id );
-                        update_post_meta( $order_id, '_mrkv_liqpay_acq_id', $parsed_data->acq_id );
-
-                        $message .= ' ' . __('acq_id:  ', 'mrkv-liqpay-extended') . $parsed_data->acq_id . '<br>';
-                    }
-
-                    if($this->get_option('national_cashback_terminal_id'))
-                    {
-                        $order->update_meta_data( '_mrkv_liqpay_terminal_id', $this->get_option('national_cashback_terminal_id') );
-                        update_post_meta( $order_id, '_mrkv_liqpay_terminal_id', $this->get_option('national_cashback_terminal_id') );
-
-                        $message .= ' ' . __('terminal_id:  ', 'mrkv-liqpay-extended') . $this->get_option('national_cashback_terminal_id') . '<br>';
-                    }
-
-                    if(isset($parsed_data) && isset($parsed_data->agent_commission) && !$order->get_meta('_mrkv_liqpay_agent_commission'))
-                    {
-                        $order->update_meta_data( '_mrkv_liqpay_agent_commission', $parsed_data->agent_commission );
-                        update_post_meta( $order_id, '_mrkv_liqpay_agent_commission', $parsed_data->agent_commission );
-
-                        $message .= ' ' . __('agent_commission:  ', 'mrkv-liqpay-extended') . $parsed_data->agent_commission . '<br>';
-                    }
-
-                    if(isset($parsed_data) && isset($parsed_data->liqpay_order_id) && !$order->get_meta('_mrkv_liqpay_liqpay_order_id'))
-                    {
-                        $order->update_meta_data( '_mrkv_liqpay_liqpay_order_id', $parsed_data->liqpay_order_id );
-                        update_post_meta( $order_id, '_mrkv_liqpay_liqpay_order_id', $parsed_data->liqpay_order_id );
-
-                        $message .= ' ' . __('liqpay_order_id:  ', 'mrkv-liqpay-extended') . $parsed_data->liqpay_order_id . '<br>';
-                    }
-
-                    if(isset($parsed_data) && isset($parsed_data->receiver_commission) && !$order->get_meta('_mrkv_liqpay_receiver_commission'))
-                    {
-                        $order->update_meta_data( '_mrkv_liqpay_receiver_commission', $parsed_data->receiver_commission );
-                        update_post_meta( $order_id, '_mrkv_liqpay_receiver_commission', $parsed_data->receiver_commission );
-
-                        $message .= ' ' . __('receiver_commission:  ', 'mrkv-liqpay-extended') . $parsed_data->receiver_commission . '<br>';
-                    }
-                    
-                    if(isset($parsed_data) && isset($parsed_data->commission_credit) && !$order->get_meta('_mrkv_liqpay_commission_credit'))
-                    {
-                        $order->update_meta_data( '_mrkv_liqpay_commission_credit', $parsed_data->commission_credit );
-                        update_post_meta( $order_id, '_mrkv_liqpay_commission_credit', $parsed_data->commission_credit );
-
-                        $message .= ' ' . __('commission_credit:  ', 'mrkv-liqpay-extended') . $parsed_data->commission_credit . '<br>';
-                    }
-
-                    if(isset($parsed_data) && isset($parsed_data->rrn_debit) && !$order->get_meta('_mrkv_liqpay_rrn_debit'))
-                    {
-                       $order->update_meta_data( '_mrkv_liqpay_rrn_debit', $parsed_data->rrn_debit );
-                       update_post_meta( $order_id, '_mrkv_liqpay_rrn_debit', $parsed_data->rrn_debit );
-
-                       $message .= ' ' . __('rrn_debit:  ', 'mrkv-liqpay-extended') . $parsed_data->rrn_debit . '<br>';
-                    }
-
-                    if(isset($parsed_data) && isset($parsed_data->authcode_debit) && !$order->get_meta('_mrkv_liqpay_authcode_debit'))
-                    {
-                       $order->update_meta_data( '_mrkv_liqpay_authcode_debit', $parsed_data->authcode_debit );
-                       update_post_meta( $order_id, '_mrkv_liqpay_authcode_debit', $parsed_data->authcode_debit );
-
-                       $message .= ' ' . __('authcode_debit:  ', 'mrkv-liqpay-extended') . $parsed_data->authcode_debit . '<br>';
-                    }
-
-                    // Save the order.
-                    $order->save();
-
-                    if($status == 'hold_wait')
-                    {
-                        # Add to order note payment status
-                        $order->add_order_note(__('LiqPay payment hold has been completed successfully.<br/>LiqPay payment identifier:  ', 'mrkv-liqpay-extended') . $parsed_data->liqpay_order_id );
-                    }
-                    elseif($status == 'wait_secure')
-                    {
-                        # Add to order note payment status
-                        $order->add_order_note(__('LiqPay payment has been completed, but requires additional approval by LiqPay. Transaction status: wait_secure.<br/>LiqPay payment identifier:  ', 'mrkv-liqpay-extended') . $parsed_data->liqpay_order_id );
-                    }
-                    else
-                    {
-                        # Add to order note payment status
-                        $order->add_order_note(__('LiqPay payment has been completed successfully.<br/>LiqPay payment identifier:  ', 'mrkv-liqpay-extended') . $parsed_data->liqpay_order_id );
-                    } 
-
-                    if(isset($parsed_data) && isset($parsed_data->amount_debit) && isset($order_id)){                 
-                        $order->update_meta_data( '_mrkv_liqpay_total_amount', $parsed_data->amount_debit );
-                        // Save amount uah
-                        update_post_meta( $order_id, '_mrkv_liqpay_total_amount', $parsed_data->amount_debit );
-
-                        // Save the order.
-                        $order->save();
-                    }
-
-                    $new_order_status = ($this->get_option( 'liqpay_order_status' ) && $this->get_option( 'liqpay_order_status' ) != '') ? $this->get_option( 'liqpay_order_status' ) : 'processing';
-
-                    if($status == 'hold_wait')
-                    {
-                        # Update order status
-                        $order->update_status('on-hold');
-                    }
-                    else
-                    {
-                        # Update order status
-                        $order->update_status($new_order_status);
-                        # Switch payment to complete
-                        $order->payment_complete();
-                    } 
-
-                    $order->save();
-                }
-            } 
-            else 
-            {
-                # A cancelled hold or a refund also ends in a failure status: an order the shop already closed stays as it is
-                $failure_statuses = array('failure', 'error', 'reversed', 'expired');
-
-                if(in_array($status, $failure_statuses, true) && !$order->is_paid() && !$order->has_status(array('cancelled', 'refunded', 'failed')))
-                {
-                    $order->update_status(
-                        'failed',
-                        // translators: %s: LiqPay transaction status
-                        sprintf(__('LiqPay: payment failed (status: %s)', 'mrkv-liqpay-extended'), $status)
-                    );
-                }
-                else
-                {
-                    $order->add_order_note(
-                        // translators: %s: LiqPay transaction status
-                        sprintf(__('LiqPay intermediate status: %s', 'mrkv-liqpay-extended'), $status)
-                    );
-                }
-
-                # Stop server work
                 exit;
             }
         } 
@@ -957,6 +797,217 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
             # Stop Wordpress job
             wp_die('IPN Request Failure');
         }
+    }
+
+    /**
+     * Applies a LiqPay payment state to its order: what the callback does once the signature is checked,
+     * and what "Check payment status" does with the answer of the status API
+     *
+     * @param object $parsed_data LiqPay payment data (status, order_id, card mask, RRN…)
+     * @return bool False when there is no such order
+     */
+    public function mrkv_liqpay_apply_payment($parsed_data)
+    {
+        $order_id = $parsed_data->order_id ?? '';
+        $status   = $parsed_data->status ?? '';
+
+        # Get order data
+        $order = wc_get_order($order_id);
+
+        if(!$order_id)
+        {
+            return false;
+        }
+
+        if(!$order)
+        {
+            return false;
+        }
+
+        if($order && $status)
+        {
+            $order->update_meta_data( 'mrkv_liqpay_payment_status', $status );
+            update_post_meta( $order_id, 'mrkv_liqpay_payment_status', $status );
+            $order->save();
+        }
+
+        # Check status response 
+        if ($status == 'success' || $status == 'sandbox' || $status == 'hold_wait' || $status == 'wait_secure') 
+        {
+            # LiqPay repeats callbacks: a paid order, or a held order told about the same hold again, is already handled
+            if(!$order->is_paid() && !($status == 'hold_wait' && $order->has_status('on-hold')))
+            {
+                $message = '';
+
+                if(isset($parsed_data) && isset($parsed_data->sender_card_mask2) && !$order->get_meta('_mrkv_liqpay_sender_card_mask2'))
+                {
+                    $order->update_meta_data( '_mrkv_liqpay_sender_card_mask2', $parsed_data->sender_card_mask2 );
+                    update_post_meta( $order_id, '_mrkv_liqpay_sender_card_mask2', $parsed_data->sender_card_mask2 );
+
+
+                    $message .= ' ' . __('sender_card_mask2:  ', 'mrkv-liqpay-extended') . $parsed_data->sender_card_mask2 . '<br>';
+                }
+
+                if(isset($parsed_data) && isset($parsed_data->sender_card_type) && !$order->get_meta('_mrkv_liqpay_sender_card_type'))
+                {
+                    $order->update_meta_data( '_mrkv_liqpay_sender_card_type', $parsed_data->sender_card_type );
+                    update_post_meta( $order_id, '_mrkv_liqpay_sender_card_type', $parsed_data->sender_card_type );
+
+                    $message .= ' ' . __('sender_card_type:  ', 'mrkv-liqpay-extended') . $parsed_data->sender_card_type . '<br>';
+                }
+
+                if($this->get_option('national_cashback_merchant_id'))
+                {
+                    $order->update_meta_data( '_mrkv_liqpay_acq_id', $this->get_option('national_cashback_merchant_id') );
+                    update_post_meta( $order_id, '_mrkv_liqpay_acq_id', $this->get_option('national_cashback_merchant_id') );
+
+                    $message .= ' ' . __('acq_id:  ', 'mrkv-liqpay-extended') . $this->get_option('national_cashback_merchant_id') . '<br>';
+                }
+                elseif(isset($parsed_data) && isset($parsed_data->acq_id)  && !$order->get_meta('_mrkv_liqpay_acq_id'))
+                {
+                    $order->update_meta_data( '_mrkv_liqpay_acq_id', $parsed_data->acq_id );
+                    update_post_meta( $order_id, '_mrkv_liqpay_acq_id', $parsed_data->acq_id );
+
+                    $message .= ' ' . __('acq_id:  ', 'mrkv-liqpay-extended') . $parsed_data->acq_id . '<br>';
+                }
+
+                if($this->get_option('national_cashback_terminal_id'))
+                {
+                    $order->update_meta_data( '_mrkv_liqpay_terminal_id', $this->get_option('national_cashback_terminal_id') );
+                    update_post_meta( $order_id, '_mrkv_liqpay_terminal_id', $this->get_option('national_cashback_terminal_id') );
+
+                    $message .= ' ' . __('terminal_id:  ', 'mrkv-liqpay-extended') . $this->get_option('national_cashback_terminal_id') . '<br>';
+                }
+
+                if(isset($parsed_data) && isset($parsed_data->agent_commission) && !$order->get_meta('_mrkv_liqpay_agent_commission'))
+                {
+                    $order->update_meta_data( '_mrkv_liqpay_agent_commission', $parsed_data->agent_commission );
+                    update_post_meta( $order_id, '_mrkv_liqpay_agent_commission', $parsed_data->agent_commission );
+
+                    $message .= ' ' . __('agent_commission:  ', 'mrkv-liqpay-extended') . $parsed_data->agent_commission . '<br>';
+                }
+
+                if(isset($parsed_data) && isset($parsed_data->liqpay_order_id) && !$order->get_meta('_mrkv_liqpay_liqpay_order_id'))
+                {
+                    $order->update_meta_data( '_mrkv_liqpay_liqpay_order_id', $parsed_data->liqpay_order_id );
+                    update_post_meta( $order_id, '_mrkv_liqpay_liqpay_order_id', $parsed_data->liqpay_order_id );
+
+                    $message .= ' ' . __('liqpay_order_id:  ', 'mrkv-liqpay-extended') . $parsed_data->liqpay_order_id . '<br>';
+                }
+
+                if(isset($parsed_data) && isset($parsed_data->receiver_commission) && !$order->get_meta('_mrkv_liqpay_receiver_commission'))
+                {
+                    $order->update_meta_data( '_mrkv_liqpay_receiver_commission', $parsed_data->receiver_commission );
+                    update_post_meta( $order_id, '_mrkv_liqpay_receiver_commission', $parsed_data->receiver_commission );
+
+                    $message .= ' ' . __('receiver_commission:  ', 'mrkv-liqpay-extended') . $parsed_data->receiver_commission . '<br>';
+                }
+                
+                if(isset($parsed_data) && isset($parsed_data->commission_credit) && !$order->get_meta('_mrkv_liqpay_commission_credit'))
+                {
+                    $order->update_meta_data( '_mrkv_liqpay_commission_credit', $parsed_data->commission_credit );
+                    update_post_meta( $order_id, '_mrkv_liqpay_commission_credit', $parsed_data->commission_credit );
+
+                    $message .= ' ' . __('commission_credit:  ', 'mrkv-liqpay-extended') . $parsed_data->commission_credit . '<br>';
+                }
+
+                if(isset($parsed_data) && isset($parsed_data->rrn_debit) && !$order->get_meta('_mrkv_liqpay_rrn_debit'))
+                {
+                   $order->update_meta_data( '_mrkv_liqpay_rrn_debit', $parsed_data->rrn_debit );
+                   update_post_meta( $order_id, '_mrkv_liqpay_rrn_debit', $parsed_data->rrn_debit );
+
+                   $message .= ' ' . __('rrn_debit:  ', 'mrkv-liqpay-extended') . $parsed_data->rrn_debit . '<br>';
+                }
+
+                if(isset($parsed_data) && isset($parsed_data->authcode_debit) && !$order->get_meta('_mrkv_liqpay_authcode_debit'))
+                {
+                   $order->update_meta_data( '_mrkv_liqpay_authcode_debit', $parsed_data->authcode_debit );
+                   update_post_meta( $order_id, '_mrkv_liqpay_authcode_debit', $parsed_data->authcode_debit );
+
+                   $message .= ' ' . __('authcode_debit:  ', 'mrkv-liqpay-extended') . $parsed_data->authcode_debit . '<br>';
+                }
+
+                # LiqPay payment ID — the order's transaction ID: the payment is found by it in the LiqPay cabinet
+                if(isset($parsed_data->payment_id) && is_scalar($parsed_data->payment_id) && '' !== (string) $parsed_data->payment_id && !$order->get_transaction_id())
+                {
+                    $order->set_transaction_id( (string) $parsed_data->payment_id );
+                }
+
+                # How the buyer paid: card, privat24, apay, gpay, …
+                if(isset($parsed_data->paytype) && is_scalar($parsed_data->paytype) && '' !== (string) $parsed_data->paytype && !$order->get_meta('_mrkv_liqpay_paytype'))
+                {
+                    $order->update_meta_data( '_mrkv_liqpay_paytype', sanitize_key( (string) $parsed_data->paytype ) );
+                }
+
+                // Save the order.
+                $order->save();
+
+                if($status == 'hold_wait')
+                {
+                    # Add to order note payment status
+                    $order->add_order_note(__('LiqPay payment hold has been completed successfully.<br/>LiqPay payment identifier:  ', 'mrkv-liqpay-extended') . $parsed_data->liqpay_order_id );
+                }
+                elseif($status == 'wait_secure')
+                {
+                    # Add to order note payment status
+                    $order->add_order_note(__('LiqPay payment has been completed, but requires additional approval by LiqPay. Transaction status: wait_secure.<br/>LiqPay payment identifier:  ', 'mrkv-liqpay-extended') . $parsed_data->liqpay_order_id );
+                }
+                else
+                {
+                    # Add to order note payment status
+                    $order->add_order_note(__('LiqPay payment has been completed successfully.<br/>LiqPay payment identifier:  ', 'mrkv-liqpay-extended') . $parsed_data->liqpay_order_id );
+                } 
+
+                if(isset($parsed_data) && isset($parsed_data->amount_debit) && isset($order_id)){                 
+                    $order->update_meta_data( '_mrkv_liqpay_total_amount', $parsed_data->amount_debit );
+                    // Save amount uah
+                    update_post_meta( $order_id, '_mrkv_liqpay_total_amount', $parsed_data->amount_debit );
+
+                    // Save the order.
+                    $order->save();
+                }
+
+                $new_order_status = ($this->get_option( 'liqpay_order_status' ) && $this->get_option( 'liqpay_order_status' ) != '') ? $this->get_option( 'liqpay_order_status' ) : 'processing';
+
+                if($status == 'hold_wait')
+                {
+                    # Update order status
+                    $order->update_status('on-hold');
+                }
+                else
+                {
+                    # Update order status
+                    $order->update_status($new_order_status);
+                    # Switch payment to complete
+                    $order->payment_complete();
+                } 
+
+                $order->save();
+            }
+        } 
+        else 
+        {
+            # A cancelled hold or a refund also ends in a failure status: an order the shop already closed stays as it is
+            $failure_statuses = array('failure', 'error', 'reversed', 'expired');
+
+            if(in_array($status, $failure_statuses, true) && !$order->is_paid() && !$order->has_status(array('cancelled', 'refunded', 'failed')))
+            {
+                $order->update_status(
+                    'failed',
+                    // translators: %s: LiqPay transaction status
+                    sprintf(__('LiqPay: payment failed (status: %s)', 'mrkv-liqpay-extended'), $status)
+                );
+            }
+            else
+            {
+                $order->add_order_note(
+                    // translators: %s: LiqPay transaction status
+                    sprintf(__('LiqPay intermediate status: %s', 'mrkv-liqpay-extended'), $status)
+                );
+            }
+        }
+
+        return true;
     }
 
     /**
