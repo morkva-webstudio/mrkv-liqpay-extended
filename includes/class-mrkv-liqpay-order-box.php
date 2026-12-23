@@ -119,6 +119,33 @@ if ( ! class_exists( 'MRKV_LIQPAY_ORDER_BOX' ) ) {
 		}
 
 		/**
+		 * Moves this box right after "Order actions" among the "high" side boxes of the screen.
+		 *
+		 * @param string $screen_id Order edit screen id.
+		 */
+		public static function place_after_order_actions( $screen_id ) {
+			global $wp_meta_boxes;
+
+			$high = $wp_meta_boxes[ $screen_id ]['side']['high'] ?? null;
+			if ( ! is_array( $high ) || ! isset( $high[ self::BOX_ID ], $high['woocommerce-order-actions'] ) ) {
+				return;
+			}
+
+			$box = $high[ self::BOX_ID ];
+			unset( $high[ self::BOX_ID ] );
+
+			$sorted = array();
+			foreach ( $high as $id => $other ) {
+				$sorted[ $id ] = $other;
+				if ( 'woocommerce-order-actions' === $id ) {
+					$sorted[ self::BOX_ID ] = $box;
+				}
+			}
+
+			$wp_meta_boxes[ $screen_id ]['side']['high'] = $sorted; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		}
+
+		/**
 		 * A saved box order (the admin dragged boxes) that does not know this box yet gets it right under
 		 * "Order actions". Nothing is written: once the admin
 		 * moves the box, WordPress saves it and that order is kept as it is.
