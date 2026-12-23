@@ -209,7 +209,7 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
                 'default' => 'cancelled',
             ),
             'title_method_image' => array(
-                'title' => __( 'Image Settings', 'mrkv-liqpay-extended' ),
+                'title' => __( 'Logo Settings', 'mrkv-liqpay-extended' ),
                 'type' => 'title',
                 'description' => __( 'Configure the display of the payment method logo on the checkout page', 'mrkv-liqpay-extended' ),
             ),
