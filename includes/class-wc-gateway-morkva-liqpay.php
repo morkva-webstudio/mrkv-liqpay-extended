@@ -98,28 +98,40 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
     }
 
     public function admin_options() {
-        $back_link = admin_url( 'admin.php?page=wc-settings&tab=checkout' );
+        # The method description is a marketing line kept for the payments list, not repeated here
+        MRKV_LIQPAY_SIDEBAR::header( $this->get_method_title() );
         ?>
-        <div class="morkva-settings-wrapper" style="display: flex; justify-content: space-between; align-items: flex-start; margin-top: 20px;">
-            
-            <div class="morkva-settings-main" style="flex: 3;">
-                <h2 class="wc-admin-header">
-                    <small>
-                        <a href="<?php echo esc_url( $back_link ); ?>" aria-label="<?php esc_attr_e( 'Return to payments', 'mrkv-liqpay-extended' ); ?>">
-                            <span class="dashicons dashicons-arrow-left-alt2" aria-hidden="true"></span>
-                        </a>
-                    </small>
-                    <?php echo esc_html( $this->method_title ); ?>
-                </h2>
-
-                <?php echo wp_kses_post( wpautop( $this->method_description ) ); ?>
-                
+        <div class="mrkv-liqpay-settings">
+            <div class="mrkv-liqpay-settings__main">
                 <table class="form-table">
                     <?php $this->generate_settings_html(); ?>
                 </table>
+                <?php $this->help_box(); ?>
             </div>
 
             <?php do_action('mrkv_liqpay_settings_sidebar'); ?>
+        </div>
+        <?php
+    }
+
+    /**
+     * Under the settings: return to the site, callback URL, log — what the shop may need to know or ask for
+     */
+    private function help_box() {
+        ?>
+        <div class="mrkv-liqpay-help">
+            <h3><?php esc_html_e( 'Return to the site after payment', 'mrkv-liqpay-extended' ); ?></h3>
+            <p class="description"><?php esc_html_e( 'After payment, LiqPay shows its result page with a button back to your site. To send buyers to your Thank you page automatically, ask PrivatBank (LiqPay) support to turn on auto redirect for your shop. The plugin already sends the return address — the Thank you page of the order — with every payment.', 'mrkv-liqpay-extended' ); ?></p>
+
+            <h3><?php esc_html_e( 'Callback URL', 'mrkv-liqpay-extended' ); ?></h3>
+            <p><code class="mrkv-liqpay-callback-url"><?php echo esc_html( WC()->api_request_url( 'wc_gateway_morkva_liqpay' ) ); ?></code></p>
+            <p class="description"><?php esc_html_e( 'For information: the plugin sends this address with every payment, so nothing needs to be set in the LiqPay cabinet. LiqPay reports payment results to it; it must stay reachable (not blocked by a firewall or a maintenance mode).', 'mrkv-liqpay-extended' ); ?></p>
+
+            <h3><?php esc_html_e( 'Log', 'mrkv-liqpay-extended' ); ?></h3>
+            <p class="description"><?php
+                /* translators: %s: log source name */
+                echo esc_html( sprintf( __( 'Requests to LiqPay and its callbacks are always written to WooCommerce → Status → Logs, source "%s": there is nothing to turn on. Private keys are never written.', 'mrkv-liqpay-extended' ), 'mrkv-liqpay-extended' ) );
+            ?></p>
         </div>
         <?php
     }
@@ -193,8 +205,47 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
                 'options' => $correct_order_statuses,
                 'default' => 'processing',
             ),
+            'title_test_mode' => array(
+                'title' => __( 'Test mode Settings', 'mrkv-liqpay-extended' ),
+                'type' => 'title',
+                'description' => __( 'To test the method\'s functionality, use test mode', 'mrkv-liqpay-extended' ),
+            ),
+            'test_enabled' => array(
+                'title' => __('Test mode', 'mrkv-liqpay-extended'),
+                'label' => __('Enable', 'mrkv-liqpay-extended'),
+                'type' => 'checkbox',
+                'description' => '',
+                'default' => 'no',
+            ),
+            'test_enabled_admin' => array(
+                'title' => __('Test mode for the administrator', 'mrkv-liqpay-extended'),
+                'label' => __('Enable', 'mrkv-liqpay-extended'),
+                'type' => 'checkbox',
+                'description' => '',
+                'default' => 'no',
+            ),
+            'test_public_key' => array(
+                'title' => __('Test API public_key', 'mrkv-liqpay-extended'),
+                'type' => 'text',
+                'description' => '',
+                'default' => '',
+                'desc_tip' => true,
+                'placeholder' => '',
+            ),
+            'test_private_key' => array(
+                'title' => __('Test API private_key', 'mrkv-liqpay-extended'),
+                'type' => 'text',
+                'description' => '',
+                'default' => '',
+                'desc_tip' => true,
+                'placeholder' => '',
+            ),
+            'title_holds' => array(
+                'title' => __( 'Holds', 'mrkv-liqpay-extended' ),
+                'type'  => 'title',
+            ),
             'use_holds' => array(
-                'title' => __('Holds', 'mrkv-liqpay-extended'),
+                'title' => __('Use holds', 'mrkv-liqpay-extended'),
                 'label' => '<span>' . __( 'Enable', 'mrkv-liqpay-extended' )  . '</span>',
                 'type' => 'checkbox',
                 'default' => 'no',
@@ -269,41 +320,6 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
                 'description' => __( 'Enter Terminal ID', 'mrkv-liqpay-extended' ),
                 'default'     => '',
             ),
-            'title_test_mode' => array(
-                'title' => __( 'Test mode Settings', 'mrkv-liqpay-extended' ),
-                'type' => 'title',
-                'description' => __( 'To test the method\'s functionality, use test mode', 'mrkv-liqpay-extended' ),
-            ),
-            'test_enabled' => array(
-                'title' => __('Test mode', 'mrkv-liqpay-extended'),
-                'label' => __('Enable', 'mrkv-liqpay-extended'),
-                'type' => 'checkbox',
-                'description' => '',
-                'default' => 'no',
-            ),
-            'test_enabled_admin' => array(
-                'title' => __('Test mode for the administrator', 'mrkv-liqpay-extended'),
-                'label' => __('Enable', 'mrkv-liqpay-extended'),
-                'type' => 'checkbox',
-                'description' => '',
-                'default' => 'no',
-            ),
-            'test_public_key' => array(
-                'title' => __('Test API public_key', 'mrkv-liqpay-extended'),
-                'type' => 'text',
-                'description' => '',
-                'default' => '',
-                'desc_tip' => true,
-                'placeholder' => '',
-            ),
-            'test_private_key' => array(
-                'title' => __('Test API private_key', 'mrkv-liqpay-extended'),
-                'type' => 'text',
-                'description' => '',
-                'default' => '',
-                'desc_tip' => true,
-                'placeholder' => '',
-            )
         );
     }
 
