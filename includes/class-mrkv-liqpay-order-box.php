@@ -37,6 +37,7 @@ if ( ! class_exists( 'MRKV_LIQPAY_ORDER_BOX' ) ) {
 		public static function rows() {
 			return array(
 				'mrkv_liqpay_payment_status'       => __( 'LiqPay status', 'mrkv-liqpay-extended' ),
+				'_mrkv_liqpay_paytype'             => __( 'Paid with', 'mrkv-liqpay-extended' ),
 				'_mrkv_liqpay_sender_card_mask2'   => __( 'Card', 'mrkv-liqpay-extended' ),
 				'_mrkv_liqpay_sender_card_type'    => __( 'Payment system', 'mrkv-liqpay-extended' ),
 				'_mrkv_liqpay_authcode_debit'      => __( 'Approval code', 'mrkv-liqpay-extended' ),
@@ -45,7 +46,8 @@ if ( ! class_exists( 'MRKV_LIQPAY_ORDER_BOX' ) ) {
 				'_mrkv_liqpay_terminal_id'         => __( 'Terminal ID', 'mrkv-liqpay-extended' ),
 				'_mrkv_liqpay_total_amount'        => __( 'Amount charged', 'mrkv-liqpay-extended' ),
 				'_mrkv_liqpay_receiver_commission' => __( 'Commission', 'mrkv-liqpay-extended' ),
-				'_mrkv_liqpay_liqpay_order_id'     => __( 'LiqPay payment ID', 'mrkv-liqpay-extended' ),
+				'_transaction_id'                  => __( 'Payment ID', 'mrkv-liqpay-extended' ),
+				'_mrkv_liqpay_liqpay_order_id'     => __( 'LiqPay order ID', 'mrkv-liqpay-extended' ),
 				'mrkv_liqpay_hold_final_date'      => __( 'Hold finalized', 'mrkv-liqpay-extended' ),
 			);
 		}
@@ -75,11 +77,14 @@ if ( ! class_exists( 'MRKV_LIQPAY_ORDER_BOX' ) ) {
 			$values = array();
 
 			foreach ( self::rows() as $key => $label ) {
-				$value = $order->get_meta( $key );
+				$value = '_transaction_id' === $key ? $order->get_transaction_id() : $order->get_meta( $key );
 				if ( ! is_scalar( $value ) || '' === (string) $value ) {
 					continue;
 				}
 				$value = (string) $value;
+				if ( '_mrkv_liqpay_paytype' === $key ) {
+					$value = self::paytype_label( $value );
+				}
 				if ( isset( $money[ $key ] ) && is_numeric( $value ) ) {
 					$value = number_format( (float) $value, 2, '.', '' ) . ' ' . $money[ $key ];
 				}
@@ -87,6 +92,29 @@ if ( ! class_exists( 'MRKV_LIQPAY_ORDER_BOX' ) ) {
 			}
 
 			return $values;
+		}
+
+		/**
+		 * LiqPay paytype as people say it; an unknown one as LiqPay sent it.
+		 *
+		 * @param string $paytype LiqPay paytype.
+		 * @return string
+		 */
+		public static function paytype_label( $paytype ) {
+			$labels = array(
+				'card'        => __( 'Card', 'mrkv-liqpay-extended' ),
+				'privat24'    => 'Privat24',
+				'apay'        => 'Apple Pay',
+				'gpay'        => 'Google Pay',
+				'qr'          => __( 'QR code', 'mrkv-liqpay-extended' ),
+				'moment_part' => __( 'Instant installments', 'mrkv-liqpay-extended' ),
+				'paypart'     => __( 'Pay in parts', 'mrkv-liqpay-extended' ),
+				'invoice'     => __( 'Invoice', 'mrkv-liqpay-extended' ),
+				'cash'        => __( 'Cash', 'mrkv-liqpay-extended' ),
+				'liqpay'      => 'LiqPay',
+			);
+
+			return isset( $labels[ $paytype ] ) ? $labels[ $paytype ] : $paytype;
 		}
 
 		/**
