@@ -254,14 +254,18 @@ if ( ! class_exists( 'MRKV_LIQPAY_ORDER_BOX' ) ) {
 				array( 'source' => 'mrkv-liqpay-extended' )
 			);
 
-			# No payment for this order at LiqPay: the buyer left the payment page; nothing to change
-			if ( '' === $state || ( isset( $answer['err_code'] ) && 'payment_not_found' === $answer['err_code'] ) ) {
+			# No payment for this order at LiqPay: the buyer left the payment page; nothing to change.
+			# Real answer (sandbox, 2026-12-23): result/status "error", err_code "payment_not_found";
+			# MorkvaLiqPay::api_request() turns it into success false + error + err_code.
+			$not_found = isset( $answer['err_code'] ) && 'payment_not_found' === $answer['err_code'];
+			if ( '' === $state ) {
 				$reason = isset( $answer['error'] ) && is_scalar( $answer['error'] ) ? (string) $answer['error'] : (string) ( $answer['err_code'] ?? '' );
+				$silent = $not_found || '' === $reason;
 				wp_send_json_success(
 					array(
-						/* translators: %s: LiqPay error code or description */
-						'message' => '' === $reason || 'payment_not_found' === $reason ? __( 'LiqPay: the buyer has not paid yet.', 'mrkv-liqpay-extended' ) : sprintf( __( 'LiqPay did not answer: %s', 'mrkv-liqpay-extended' ), $reason ),
-						'tone'    => '' === $reason || 'payment_not_found' === $reason ? '' : 'error',
+						/* translators: %s: LiqPay error description */
+						'message' => $silent ? __( 'LiqPay: the buyer has not paid yet.', 'mrkv-liqpay-extended' ) : sprintf( __( 'LiqPay did not answer: %s', 'mrkv-liqpay-extended' ), $reason ),
+						'tone'    => $silent ? '' : 'error',
 						'reload'  => false,
 					)
 				);
