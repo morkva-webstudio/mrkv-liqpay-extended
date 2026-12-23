@@ -160,6 +160,9 @@ function mrkv_liqpay_extended_add_gateway_block_support()
     );
 }
 
+# Settings header and sidebar
+require_once plugin_dir_path(__FILE__) . 'includes/class-mrkv-liqpay-sidebar.php';
+
 # Include liqpay orders data
 require_once plugin_dir_path(__FILE__) . 'includes/class-morkva-liqpay-orders.php';
 

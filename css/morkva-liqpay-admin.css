@@ -24,8 +24,7 @@ p.description
 }
 #woocommerce_morkva-monopay-payparts_mono_payparts_title,
 #woocommerce_morkva-monopay_mono_acquiring_title,
-#woocommerce_morkva-monopay-prepay_mono_acquiring_title,
-.morkva-settings-main > h2 + p
+#woocommerce_morkva-monopay-prepay_mono_acquiring_title
 {display: none !important;}
 #woocommerce_morkva-monopay-payparts_default_logo_plata{margin:0;}
 td label[for="woocommerce_morkva-liqpay_enabled"],
@@ -34,8 +33,6 @@ td label[for="woocommerce_morkva-liqpay-payparts_enabled"],
 td label[for="woocommerce_morkva-liqpay-payparts_hide_image"],
 td label[for="woocommerce_morkva-liqpay-prepay_enabled"],
 td label[for="woocommerce_morkva-liqpay-prepay_hide_image"]{color: transparent;}
-.morkva-settings-sidebar img{width: 10px;}
-.morkva-settings-sidebar a img{    filter: brightness(100);}
 tr:has(#woocommerce_morkva-liqpay_liqpay_image_type_white) th, tr:has(#woocommerce_morkva-liqpay_liqpay_image_type_white) td,
 tr:has(#woocommerce_morkva-liqpay_liqpay_image_type_mini) th, tr:has(#woocommerce_morkva-liqpay_liqpay_image_type_mini) td,
 tr:has(#woocommerce_morkva-liqpay_liqpay_image_type_black) th, tr:has(#woocommerce_morkva-liqpay_liqpay_image_type_black) td,
@@ -51,6 +48,104 @@ tr:has(#woocommerce_morkva-liqpay-prepay_liqpay_image_type_black) th, tr:has(#wo
     margin-top: -30px !important;
     margin-bottom: -52px !important;
 }
-@media(max-width: 768px){
-    .morkva-settings-wrapper{flex-direction: column;}
+
+/* Settings title with the morkva logo at its right. */
+.mrkv-liqpay-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+}
+
+.mrkv-liqpay-logo {
+	display: block;
+	line-height: 0;
+}
+
+.mrkv-liqpay-logo img {
+	display: block;
+	width: 114px;
+	height: auto;
+}
+
+.mrkv-liqpay-settings {
+	display: flex;
+	gap: 20px;
+	align-items: flex-start;
+	margin-top: 10px;
+}
+
+.mrkv-liqpay-settings__main {
+	flex: 3;
+	min-width: 0;
+}
+
+.mrkv-liqpay-sidebar {
+	flex: 1;
+	min-width: 250px;
+}
+
+.mrkv-liqpay-sidebar__card {
+	background: #fff;
+	padding: 20px;
+	border: 1px solid #ccd0d4;
+	border-radius: 4px;
+	margin-bottom: 15px;
+}
+
+.mrkv-liqpay-sidebar__card h3 {
+	margin-top: 0;
+}
+
+.mrkv-liqpay-sidebar__card .button {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+/* WordPress stars (wp_star_rating()) centred with the button text. */
+.mrkv-liqpay-stars,
+.mrkv-liqpay-stars .star-rating {
+	display: inline-flex;
+	align-items: center;
+}
+
+.mrkv-liqpay-stars .star-rating .star {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	vertical-align: middle;
+}
+
+/* Site and documentation buttons share the row; standard WordPress button height. On a column too
+   narrow for both, the second one goes full width below instead of a two-line button. */
+.mrkv-liqpay-sidebar__buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.mrkv-liqpay-sidebar__buttons .button {
+	flex: 1 1 auto;
+	justify-content: center;
+}
+
+.mrkv-liqpay-sidebar__features .dashicons {
+	color: #00a32a;
+	margin-right: 4px;
+}
+
+.mrkv-liqpay-sidebar__plugins {
+	list-style: disc;
+	padding-left: 17px;
+}
+
+@media (max-width: 768px) {
+	.mrkv-liqpay-settings {
+		flex-direction: column;
+	}
+
+	.mrkv-liqpay-sidebar {
+		width: 100%;
+	}
 }

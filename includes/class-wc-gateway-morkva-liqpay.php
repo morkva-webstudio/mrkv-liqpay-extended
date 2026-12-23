@@ -98,22 +98,11 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
     }
 
     public function admin_options() {
-        $back_link = admin_url( 'admin.php?page=wc-settings&tab=checkout' );
+        # The method description is a marketing line kept for the payments list, not repeated here
+        MRKV_LIQPAY_SIDEBAR::header( $this->get_method_title() );
         ?>
-        <div class="morkva-settings-wrapper" style="display: flex; justify-content: space-between; align-items: flex-start; margin-top: 20px;">
-            
-            <div class="morkva-settings-main" style="flex: 3;">
-                <h2 class="wc-admin-header">
-                    <small>
-                        <a href="<?php echo esc_url( $back_link ); ?>" aria-label="<?php esc_attr_e( 'Return to payments', 'mrkv-liqpay-extended' ); ?>">
-                            <span class="dashicons dashicons-arrow-left-alt2" aria-hidden="true"></span>
-                        </a>
-                    </small>
-                    <?php echo esc_html( $this->method_title ); ?>
-                </h2>
-
-                <?php echo wp_kses_post( wpautop( $this->method_description ) ); ?>
-                
+        <div class="mrkv-liqpay-settings">
+            <div class="mrkv-liqpay-settings__main">
                 <table class="form-table">
                     <?php $this->generate_settings_html(); ?>
                 </table>
