@@ -434,8 +434,10 @@ class MorkvaLiqPay
         # LiqPay answers errors with HTTP 200 and result = error
         if (isset($decoded['result']) && $decoded['result'] === 'error') {
             return array(
-                'success' => false,
-                'error'   => !empty($decoded['err_description']) ? $decoded['err_description'] : (isset($decoded['err_code']) ? $decoded['err_code'] : 'LiqPay error')
+                'success'  => false,
+                'error'    => !empty($decoded['err_description']) ? $decoded['err_description'] : (isset($decoded['err_code']) ? $decoded['err_code'] : 'LiqPay error'),
+                # Kept for callers that tell errors apart, e.g. "payment_not_found" for "Check payment status"
+                'err_code' => isset($decoded['err_code']) ? (string) $decoded['err_code'] : ''
             );
         }
 
