@@ -181,6 +181,18 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
                 'default'     => '',
                 'desc_tip'    => false,
             ),
+            'page_lang' => array(
+                'title'       => __( 'Payment page language', 'mrkv-liqpay-extended' ),
+                'type'        => 'select',
+                'options'     => array(
+                    'auto' => __( 'Auto (site language)', 'mrkv-liqpay-extended' ),
+                    'uk'   => __( 'Ukrainian', 'mrkv-liqpay-extended' ),
+                    'en'   => __( 'English', 'mrkv-liqpay-extended' ),
+                ),
+                'description' => __( 'Auto: Ukrainian for a Ukrainian site (or the Ukrainian version of a multilingual site), English for any other language.', 'mrkv-liqpay-extended' ),
+                'default'     => 'auto',
+                'desc_tip'    => true,
+            ),
             'public_key' => array(
                 'title' => __('API public_key', 'mrkv-liqpay-extended'),
                 'type' => 'text',
@@ -429,6 +441,24 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
     }
 
     /**
+     * Language of the LiqPay payment page: the one chosen in the settings, or the visitor's (Auto)
+     *
+     * @param WC_Order $order Order being paid
+     * @return string "uk" or "en"
+     */
+    public function get_page_language($order)
+    {
+        $lang = (string) $this->get_option('page_lang', 'auto');
+
+        if ('uk' === $lang || 'en' === $lang)
+        {
+            return $lang;
+        }
+
+        return MorkvaLiqPay::mrkv_liqpay_get_language($order);
+    }
+
+    /**
      * Process the payment and return the result.
      *
      * @param int $order_id Order ID
@@ -477,7 +507,7 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
             'description' => $this->getDescription($order->get_id()),
             'order_id' => $order->get_id(),
             'result_url' => $this->get_return_url($order),
-            'language' => MorkvaLiqPay::mrkv_liqpay_get_language($order),
+            'language' => $this->get_page_language($order),
             'server_url' => WC()->api_request_url( 'wc_gateway_morkva_liqpay' )
         );
 
