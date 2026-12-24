@@ -165,3 +165,6 @@ require_once plugin_dir_path(__FILE__) . 'includes/class-morkva-liqpay-orders.ph
 
 # Create liqpay orders data
 new MRKV_LIQPAY_ORDERS();
+
+# Settings header and sidebar
+require_once plugin_dir_path(__FILE__) . 'includes/class-mrkv-liqpay-sidebar.php';
