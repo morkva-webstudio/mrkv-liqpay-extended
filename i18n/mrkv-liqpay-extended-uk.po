@@ -246,8 +246,8 @@ msgstr "Liqpay Холд"
 
 #. Description of the plugin
 #| msgid "LiqPay Payment Gateway with callback by Morkva"
-msgid "LiqPay Payment Gateway with callback by morkva"
-msgstr "Платіжний шлюз LiqPay із callback від morkva"
+msgid "Accept LiqPay payments in WooCommerce: cards, Apple Pay, Google Pay, Privat24, holds and refunds."
+msgstr "Оплата LiqPay у WooCommerce: картки, Apple Pay, Google Pay, Privat24, холд і повернення."
 
 #: includes/class-wc-gateway-morkva-liqpay.php:736
 msgid ""
@@ -300,8 +300,8 @@ msgstr "morkva LiqPay - миттєві платежі по всьому світ
 
 #. Name of the plugin
 #| msgid "Morkva Liqpay Extended"
-msgid "morkva Payment Gateway for LiqPay"
-msgstr "morkva Payment Gateway for LiqPay"
+msgid "morkva LiqPay – VISA/MasterCard, Apple Pay, Google Pay, Privat24"
+msgstr "morkva LiqPay – VISA/MasterCard, Apple Pay, Google Pay, Privat24"
 
 #: includes/class-wc-gateway-morkva-liqpay.php:246
 msgid "National cashback"

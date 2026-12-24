@@ -1,7 +1,7 @@
 <?php
 /*
- * Plugin Name: morkva Payment Gateway for LiqPay
- * Description: LiqPay Payment Gateway with callback by morkva
+ * Plugin Name: morkva LiqPay – VISA/MasterCard, Apple Pay, Google Pay, Privat24
+ * Description: Accept LiqPay payments in WooCommerce: cards, Apple Pay, Google Pay, Privat24, holds and refunds.
  * Version: 1.1.0
  * Requires at least: 5.2
  * Requires PHP: 7.4
