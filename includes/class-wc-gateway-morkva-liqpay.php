@@ -355,7 +355,7 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
                 'label' => '<span>' . __( 'Enable', 'mrkv-liqpay-extended' )  . '</span>',
                 'type' => 'checkbox',
                 'default' => 'no',
-                'description' => __( 'The payment is held for 30 days. After this period, the payment is automatically finalized. You can finalize it manually from the order page, or it will be finalized automatically when the status changes.', 'mrkv-liqpay-extended' ),
+                'description' => __( 'The payment is held for 30 days; after that LiqPay finalizes it automatically. You can finalize or cancel the hold manually from the order page. It is also cancelled automatically when the order gets the status chosen below.', 'mrkv-liqpay-extended' ),
             ),
             'hold_cancel_status' => array(
                 'title' => __( 'Automatic cancellation of holding when the order status changes', 'mrkv-liqpay-extended' ),
