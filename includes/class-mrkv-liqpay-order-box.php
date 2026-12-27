@@ -88,6 +88,10 @@ if ( ! class_exists( 'MRKV_LIQPAY_ORDER_BOX' ) ) {
 				if ( isset( $money[ $key ] ) && is_numeric( $value ) ) {
 					$value = number_format( (float) $value, 2, '.', '' ) . ' ' . $money[ $key ];
 				}
+				// LiqPay sends amount_debit with a hold too: nothing is charged until the hold is finalized
+				if ( '_mrkv_liqpay_total_amount' === $key && self::is_held( $order ) ) {
+					$label = __( 'Amount on hold', 'mrkv-liqpay-extended' );
+				}
 				$values[ $label ] = $value;
 			}
 

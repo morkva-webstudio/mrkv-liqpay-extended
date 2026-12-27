@@ -645,3 +645,7 @@ msgstr ""
 #: mrkv-liqpay-extended.php
 msgid "https://morkva.co.ua"
 msgstr ""
+
+#: includes/class-mrkv-liqpay-order-box.php
+msgid "Amount on hold"
+msgstr ""
