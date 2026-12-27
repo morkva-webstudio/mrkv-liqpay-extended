@@ -13,77 +13,75 @@ Accept LiqPay payments in WooCommerce: Visa/Mastercard, Apple Pay, Google Pay an
 
 == Description ==
 
-Accept payments from PrivatBank: by card, Apple Pay, Google Pay or Privat24.
+**Accept payments from PrivatBank: by card, Apple Pay, Google Pay or Privat24.** The plugin connects your WooCommerce store to LiqPay; holds and refunds are managed right from the order.
 
-= 👉 Why stores choose it =
+= 👉 Why stores choose morkva LiqPay =
 
-* Works with the block and the classic checkout, compatible with HPOS.
-* Holds: charge the money when the order ships, or release it — without opening the LiqPay account.
-* Refunds, full or partial, right from the order screen.
-* Hryvnia, US dollar and euro; LiqPay does the currency conversion. The payment page opens in the buyer's language (Polylang and WPML supported).
-* Test mode for the administrator only: test on your live site while buyers do not see the method.
-* Every LiqPay callback is verified by its signature; buyer's personal data in the log is masked.
-* Support in Ukrainian.
+* **Works with the WooCommerce block checkout** (Checkout Blocks) and the classic checkout, and supports HPOS.
+* **Holds.** Charge the money when the order ships, or release it — without opening the LiqPay account.
+* **Refunds from the order screen,** full or partial.
+* **Hryvnia, US dollar and euro.** LiqPay does the currency conversion. The payment page opens in Ukrainian or English, depending on the site language (Polylang and WPML supported).
+* **Test mode for the administrator only.** Test on your live site while buyers do not see the method.
+* **Every LiqPay callback is verified** by its signature; the buyer's personal data in the log is masked.
+* **Support in Ukrainian.** Rated 5 out of 5 from 10 reviews.
 
-= 🛒 What the buyer gets =
+[Documentation](https://docs.morkva.co.ua/uk/plugins) · [Pro version](https://morkva.co.ua/shop/woocommerce-liqpay-extended-pro/)
 
-* Pays by card, Apple Pay, Google Pay or Privat24 on the LiqPay payment page.
-* A clear payment purpose with the order number.
-* The National Cashback program ("Національний кешбек").
-* **Pro:** PrivatBank installments ("Оплата частинами").
-* **Pro:** prepayment — part now, the rest on delivery; the balance is shown in the order email and in My Account.
+= 🛒 What your customers get =
 
-= 📦 What the store gets =
+* Payment by card, Apple Pay, Google Pay or Privat24 on the LiqPay payment page
+* A clear payment purpose with the order number
+* The National Cashback program ("Національний кешбек")
+* PrivatBank installments ("Оплата частинами") — **Pro**
+* Prepayment: part now, the rest on delivery; the balance is shown in the order email and in "My account" — **Pro**
 
-* The order status after a successful payment is your choice.
-* A "LiqPay" box on the order screen: payment ID, payment method (card, Privat24, Apple Pay, Google Pay), card, hold — and a "Check payment status" button when a callback did not reach the site.
-* Holds: finalize or cancel by hand, or cancel automatically when the order gets a status you choose. **Pro:** finalize automatically too.
-* A payment purpose template: order number, buyer's first and last name.
-* The LiqPay logo at checkout: for a light or dark background, icon only, or none.
-* **Pro:** LiqPay PRRO (fiscal receipts by LiqPay).
-* **Pro:** prepayment and postpayment statuses for morkva Checkbox receipts.
+= 📦 What your store gets =
+
+**💳 Payments and orders**
+
+* The order status after a successful payment is your choice
+* A "LiqPay" box on the order screen: payment ID, payment method (card, Privat24, Apple Pay, Google Pay), card, hold
+* A "Check payment status" button when a callback did not reach the site
+* A payment purpose template: order number, buyer's first and last name
+* The LiqPay logo at checkout: for a light or dark background, icon only, your own image, or none
+
+**🔒 Holds**
+
+* Finalize the full amount or less, or cancel the hold, from the order screen
+* Cancel automatically when the order gets a status you choose
+* Finalize automatically when the order gets a status you choose — **Pro**
+
+**🧾 Fiscal receipts**
+
+* Payment details (card, approval code, RRN) are saved to the order for PRRO plugins
+* LiqPay PRRO: fiscal receipts by LiqPay — **Pro**
+* Prepayment and postpayment statuses for morkva Checkbox receipts — **Pro**
 
 = ⭐ Free or Pro =
 
-The free plugin covers card payments through LiqPay with holds, refunds and status checks.
+**Free version** — card, Apple Pay, Google Pay and Privat24 payments through LiqPay, holds, refunds and payment status checks.
 
-Pro adds PrivatBank installments and prepayment as separate payment methods, automatic hold finalization, LiqPay PRRO and priority support. More: https://morkva.co.ua/shop/woocommerce-liqpay-extended-pro/
+**Pro** adds: PrivatBank installments and prepayment as separate payment methods, automatic hold finalization, LiqPay PRRO and priority support.
+
+[Pro version pricing →](https://morkva.co.ua/shop/woocommerce-liqpay-extended-pro/)
 
 = 🛠️ For developers =
 
-* `mrkv_liqpay_language` filter — the payment page language when the setting is "Auto" (arguments: language code, order).
+Hook: `mrkv_liqpay_language` — the payment page language when the setting is "Auto" (arguments: language code, order).
 
-= Requirements =
+= 🔗 External services =
 
-* A LiqPay merchant account: public and private keys from your LiqPay account.
-* WooCommerce.
+The plugin connects to the following services.
 
-== External services ==
-
-This plugin connects to the following services.
-
-= LiqPay =
-
-LiqPay (a PrivatBank payment service) processes the payments. The buyer pays on the LiqPay payment page (www.liqpay.ua/api/3/checkout). The plugin calls the LiqPay API (www.liqpay.ua/api/request) when the payment status is checked, when a hold is finalized or cancelled, and when you refund an order. It sends the order number, amount, currency, the payment description (it may contain the buyer's first and last name if you add them to the payment purpose template), the payment page language, and the return and callback addresses of your store.
-
-* LiqPay: https://www.liqpay.ua/
-* LiqPay terms of use (in Ukrainian): https://www.liqpay.ua/uk/information/user
-* PrivatBank privacy policy (in Ukrainian): https://privatbank.ua/personal-information
-
-= morkva plugin list =
-
-The settings screen shows a list of other morkva plugins, loaded from https://morkva.co.ua/wp-json/pluginManagement/v2 when an administrator opens the settings, and cached for 12 hours. It is a plain GET request: no order, customer or settings data is sent; like every WordPress HTTP request, it carries your site address and WordPress version in the User-Agent header. The service is provided by morkva.
-
-* morkva: https://morkva.co.ua/
-* morkva terms of use (public offer, in Ukrainian): https://morkva.co.ua/publichna-oferta/
-* morkva privacy policy (in Ukrainian): https://morkva.co.ua/privacy-policy/
+* **LiqPay** (www.liqpay.ua), a PrivatBank payment service — processes the payments. The buyer pays on the LiqPay payment page (www.liqpay.ua/api/3/checkout). The plugin calls the LiqPay API (www.liqpay.ua/api/request) when the payment status is checked, when a hold is finalized or cancelled, and when you refund an order. Sent: your public key and a request signature, the order number, amount, currency, the payment description (it contains the buyer's first and last name if you add them to the payment purpose template), the payment page language, and the return and callback addresses of your store. [Terms of use](https://www.liqpay.ua/uk/information/user), [privacy policy](https://privatbank.ua/personal-information).
+* **morkva plugin list** (morkva.co.ua/wp-json/pluginManagement/v2) — a list of other morkva plugins on the settings screen, loaded when an administrator opens the settings and cached for 12 hours. No order, customer or settings data is sent; like every WordPress HTTP request, it carries your site address and WordPress version in the User-Agent header. [Terms of use](https://morkva.co.ua/publichna-oferta/), [privacy policy](https://morkva.co.ua/privacy-policy/).
 
 == Installation ==
 
-1. Install and activate the plugin.
+1. Install and activate the plugin. You need WooCommerce and a LiqPay merchant account.
 2. Go to WooCommerce → Settings → Payments → morkva LiqPay (or "Settings" under the plugin on the Plugins screen).
 3. Enter the public and private keys from your LiqPay account, choose the order status after payment and save.
-4. To test first, turn on the test mode for the administrator and enter the test keys.
+4. To test first, turn on the test mode for the administrator and enter the test keys. Questions — support@morkva.co.ua
 
 == Frequently Asked Questions ==
 
@@ -110,6 +108,18 @@ The money is reserved on the buyer's card and charged when you finalize the hold
 = The payment went through, but the order is still pending =
 
 The order is updated by the LiqPay callback. If the callback did not reach the site, press "Check payment status" in the LiqPay box on the order screen.
+
+= Do I need to set the callback URL in the LiqPay account? =
+
+No. The plugin sends the callback address with every payment. It must stay reachable: not blocked by a firewall or a maintenance mode.
+
+= How do I return buyers to my site automatically after payment? =
+
+By default LiqPay shows its result page with a button back to your site. To send buyers to your "Thank you" page automatically, ask LiqPay support to turn on auto redirect for your shop. The plugin already sends the return address.
+
+= How do I connect the National Cashback program? =
+
+Request the Merchant ID and Terminal ID from LiqPay support and enter them in the plugin settings.
 
 = Are payments fiscalized? =
 
