@@ -221,8 +221,8 @@ msgid "Image height(px)"
 msgstr "Висота зображення(px)"
 
 #: includes/class-wc-gateway-morkva-liqpay.php:204
-msgid "Image Settings"
-msgstr "Лого"
+msgid "Logo Settings"
+msgstr "Налаштування логотипа"
 
 #: includes/class-wc-gateway-morkva-liqpay.php:209
 msgid "Image style"
@@ -246,8 +246,8 @@ msgstr "Liqpay Холд"
 
 #. Description of the plugin
 #| msgid "LiqPay Payment Gateway with callback by Morkva"
-msgid "LiqPay Payment Gateway with callback by morkva"
-msgstr "Платіжний шлюз LiqPay із callback від morkva"
+msgid "Accept LiqPay payments in WooCommerce: cards, Apple Pay, Google Pay, Privat24, holds and refunds."
+msgstr "Оплата LiqPay у WooCommerce: картки, Apple Pay, Google Pay, Privat24, холд і повернення."
 
 #: includes/class-wc-gateway-morkva-liqpay.php:736
 msgid ""
@@ -300,8 +300,8 @@ msgstr "morkva LiqPay - миттєві платежі по всьому світ
 
 #. Name of the plugin
 #| msgid "Morkva Liqpay Extended"
-msgid "morkva Payment Gateway for LiqPay"
-msgstr "morkva Payment Gateway for LiqPay"
+msgid "morkva LiqPay – VISA/MasterCard, Apple Pay, Google Pay, Privat24"
+msgstr "morkva LiqPay – VISA/MasterCard, Apple Pay, Google Pay, Privat24"
 
 #: includes/class-wc-gateway-morkva-liqpay.php:246
 msgid "National cashback"
@@ -488,3 +488,204 @@ msgid ""
 "Оплата за замовлення №{order_id} від {billing_last_name} {billing_first_name}"
 msgstr ""
 "Оплата за замовлення №{order_id} від {billing_last_name} {billing_first_name}"
+
+msgid "<a href=\"https://wordpress.org/plugins/woocommerce/\">WooCommerce</a> is not installed. Please install and activate WooCommerce before activating this plugin."
+msgstr "<a href=\"https://wordpress.org/plugins/woocommerce/\">WooCommerce</a> не встановлено. Встановіть і активуйте WooCommerce перед активацією цього плагіна."
+
+msgid "Amount charged"
+msgstr "Списано"
+
+msgid "Approval code"
+msgstr "Код авторизації"
+
+msgid "Auto (site language)"
+msgstr "Авто (мова сайту)"
+
+msgid "Auto: Ukrainian for a Ukrainian site (or the Ukrainian version of a multilingual site), English for any other language."
+msgstr "Авто: українська для українського сайту (або української версії багатомовного сайту), англійська — для будь-якої іншої мови."
+
+msgid "Buy the Pro version"
+msgstr "Купити Pro-версію"
+
+msgid "Card"
+msgstr "Картка"
+
+msgid "Check out the Pro version"
+msgstr "Спробуйте Pro-версію"
+
+msgid "Check payment status"
+msgstr "Перевірити статус оплати"
+
+msgid "Checking…"
+msgstr "Перевіряємо…"
+
+msgid "Commission"
+msgstr "Комісія"
+
+msgid "Documentation"
+msgstr "Документація"
+
+msgid "English"
+msgstr "Англійська"
+
+msgid "For a dark background"
+msgstr "Для темного тла"
+
+msgid "For a light background"
+msgstr "Для світлого тла"
+
+msgid "Full URL of your own image: shown instead of the LiqPay logo chosen above."
+msgstr "Повна адреса вашого зображення: показується замість логотипа LiqPay, обраного вище."
+
+msgid "Icon only"
+msgstr "Лише значок"
+
+msgid "Invalid nonce."
+msgstr "Недійсний nonce."
+
+msgid "Leave a review"
+msgstr "Залишити відгук"
+
+msgid "LiqPay did not answer: %s"
+msgstr "LiqPay не відповів: %s"
+
+msgid "LiqPay intermediate status: %s"
+msgstr "Проміжний статус LiqPay: %s"
+
+msgid "LiqPay is not set up."
+msgstr "LiqPay не налаштовано."
+
+msgid "LiqPay order ID"
+msgstr "ID замовлення LiqPay"
+
+msgid "LiqPay status"
+msgstr "Статус LiqPay"
+
+msgid "LiqPay: paid."
+msgstr "LiqPay: оплачено."
+
+msgid "LiqPay: payment failed (status: %s)"
+msgstr "LiqPay: оплата не вдалася (статус: %s)"
+
+msgid "LiqPay: payment in progress (%s)."
+msgstr "LiqPay: оплата в процесі (%s)."
+
+msgid "LiqPay: the buyer has not paid yet."
+msgstr "LiqPay: покупець ще не оплатив."
+
+msgid "LiqPay: the payment is on hold."
+msgstr "LiqPay: кошти заблоковано (холд)."
+
+msgid "LiqPay: the payment was not completed (%s)."
+msgstr "LiqPay: оплату не завершено (%s)."
+
+msgid "Logo at checkout"
+msgstr "Логотип на чекауті"
+
+msgid "Logo height, px"
+msgstr "Висота логотипа, px"
+
+msgid "No logo"
+msgstr "Без логотипа"
+
+msgid "Not good enough for 5 stars? Contact us via the widget on our website, or check the documentation."
+msgstr "Не дотягує до 5 зірок? Напишіть нам через віджет на сайті або загляньте в документацію."
+
+msgid "Payment details appear here once LiqPay confirms the payment."
+msgstr "Дані оплати з'являться тут, щойно LiqPay підтвердить платіж."
+
+msgid "Payment page language"
+msgstr "Мова сторінки оплати"
+
+msgid "Payment system"
+msgstr "Платіжна система"
+
+msgid "Refund amount must be greater than zero."
+msgstr "Сума повернення має бути більшою за нуль."
+
+msgid "Return to payments"
+msgstr "Повернутися до платежів"
+
+msgid "Settings"
+msgstr "Налаштування"
+
+msgid "Shown next to the payment method name."
+msgstr "Показується поруч із назвою способу оплати."
+
+msgid "Support our efforts with a 5-star review at"
+msgstr "Підтримайте нас відгуком на 5 зірок на"
+
+msgid "The order is already paid."
+msgstr "Замовлення вже оплачене."
+
+msgid "This order is not paid with LiqPay."
+msgstr "Це замовлення оплачується не через LiqPay."
+
+msgid "Ukrainian"
+msgstr "Українська"
+
+msgid "Visit site"
+msgstr "Перейти на сайт"
+
+msgid "You do not have permission to edit orders."
+msgstr "У вас немає прав редагувати замовлення."
+
+msgid "Paid with"
+msgstr "Спосіб оплати"
+
+msgid "Payment ID"
+msgstr "ID платежу"
+
+msgid "QR code"
+msgstr "QR-код"
+
+msgid "Instant installments"
+msgstr "Миттєва розстрочка"
+
+msgid "Pay in parts"
+msgstr "Оплата частинами"
+
+msgid "Invoice"
+msgstr "Рахунок"
+
+msgid "Cash"
+msgstr "Готівка"
+
+#. translators: %s: LiqPay error description
+#, php-format
+msgid "LiqPay: the payment did not go through (%s); the buyer can try again."
+msgstr "LiqPay: оплата не пройшла (%s); покупець може спробувати ще раз."
+
+msgid "Use holds"
+msgstr "Використовувати холд"
+
+msgid "Return to the site after payment"
+msgstr "Повернення на сайт після оплати"
+
+msgid "After payment, LiqPay shows its result page with a button back to your site. To send buyers to your Thank you page automatically, ask PrivatBank (LiqPay) support to turn on auto redirect for your shop. The plugin already sends the return address — the Thank you page of the order — with every payment."
+msgstr "Після оплати LiqPay показує свою сторінку результату з кнопкою повернення на сайт. Щоб покупці автоматично потрапляли на сторінку «Дякуємо», попросіть підтримку ПриватБанку (LiqPay) увімкнути автоповернення для вашого магазину. Плагін уже передає адресу повернення — сторінку «Дякуємо» замовлення — з кожною оплатою."
+
+msgid "Callback URL"
+msgstr "Адреса колбека (Callback URL)"
+
+msgid "For information: the plugin sends this address with every payment, so nothing needs to be set in the LiqPay cabinet. LiqPay reports payment results to it; it must stay reachable (not blocked by a firewall or a maintenance mode)."
+msgstr "Для довідки: плагін передає цю адресу з кожною оплатою, тож у кабінеті LiqPay нічого налаштовувати не треба. На неї LiqPay повідомляє результат оплати, тому вона має бути доступною (не заблокованою фаєрволом чи режимом обслуговування)."
+
+msgid "Log"
+msgstr "Журнал"
+
+#, php-format
+msgid "Requests to LiqPay and its callbacks are always written to WooCommerce → Status → Logs, source \"%s\": there is nothing to turn on. Private keys are never written."
+msgstr "Запити до LiqPay і колбеки завжди пишуться в WooCommerce → Стан → Журнали, джерело «%s»: нічого вмикати не треба. Приватні ключі в журнал не потрапляють."
+
+msgid "Built-in LiqPay fiscal receipts (PRRO)"
+msgstr "Вбудований ПРРО LiqPay"
+
+msgid "PrivatBank payment by installments"
+msgstr "Оплата частинами ПриватБанку"
+
+msgid "Prepayment by card, the rest on delivery"
+msgstr "Передоплата карткою, решта — при отриманні"
+
+msgid "Prepayment receipts in Checkbox"
+msgstr "Чеки передоплати в Checkbox"
