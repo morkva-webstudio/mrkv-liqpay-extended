@@ -125,6 +125,16 @@ Request the Merchant ID and Terminal ID from LiqPay support and enter them in th
 
 Pro can send the receipt data to LiqPay PRRO. The plugin also saves the payment details (card, approval code, RRN) to the order, so morkva Checkbox and other PRRO plugins can use them.
 
+== Screenshots ==
+
+1. Checkout block: LiqPay with its logo among the payment methods. The classic checkout is supported too.
+2. Paid order: the LiqPay box with the payment method, card, approval code, RRN, commission and payment ID.
+3. Payment on hold: finalize the full amount or less, or cancel the hold, right from the order.
+4. Refund through LiqPay from the order screen, full or partial.
+5. "Check payment status": ask LiqPay about the payment when a callback did not reach the site.
+6. Settings: payment purpose template, payment page language, API keys and the order status after payment.
+7. Settings: test mode, holds and the LiqPay logo at checkout.
+
 == Changelog ==
 
 = 1.1.0 =
