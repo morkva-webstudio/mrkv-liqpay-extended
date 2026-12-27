@@ -265,6 +265,7 @@ if (!class_exists('MRKV_LIQPAY_ORDERS'))
         			else
         			{
         				$order->update_meta_data('mrkv_liqpay_hold_final_date', current_time('mysql'));
+        				$order->update_meta_data('_mrkv_liqpay_hold_charged', number_format((float) $amount, 2, '.', ''));
         				$order->add_order_note(__('Hold finalized', 'mrkv-liqpay-extended') . ': ' . $amount . ' ' . $order->get_currency());
 		            	$order->payment_complete();
 		            	$order->save();

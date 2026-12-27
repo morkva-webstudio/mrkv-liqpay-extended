@@ -649,3 +649,7 @@ msgstr ""
 #: includes/class-mrkv-liqpay-order-box.php
 msgid "Amount on hold"
 msgstr ""
+
+#: includes/class-mrkv-liqpay-order-box.php
+msgid "Amount released"
+msgstr ""
