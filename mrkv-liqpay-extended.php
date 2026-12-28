@@ -170,6 +170,31 @@ function mrkv_liqpay_extended_add_gateway_block_support()
     );
 }
 
+# LiqPay box on the order screen
+require_once plugin_dir_path(__FILE__) . 'includes/class-mrkv-liqpay-order-box.php';
+
+# LiqPay logo at the right of the order screen header (WooCommerce 9.9+)
+add_action('woocommerce_admin_order_data_header_right', 'mrkv_liqpay_order_header_logo');
+
+/**
+ * LiqPay logo in the order header, for orders paid with LiqPay
+ *
+ * @param WC_Order $order Order
+ */
+function mrkv_liqpay_order_header_logo($order)
+{
+    if (!MRKV_LIQPAY_ORDER_BOX::applies($order))
+    {
+        return;
+    }
+
+    printf(
+        '<img class="mrkv-liqpay-order-logo" src="%1$s" alt="LiqPay" title="%2$s" style="display:block;height:28px;width:auto;margin-left:auto;" />',
+        esc_url(LIQPAY_PLUGIN_URL . 'img/logo_liqpay_for_white.svg'),
+        esc_attr($order->get_payment_method_title())
+    );
+}
+
 # Include liqpay orders data
 require_once plugin_dir_path(__FILE__) . 'includes/class-morkva-liqpay-orders.php';
 
