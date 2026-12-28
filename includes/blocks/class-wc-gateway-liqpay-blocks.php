@@ -43,6 +43,8 @@ final class WC_Gateway_Morkva_Liqpay_Blocks extends AbstractPaymentMethodType {
             'title'       => $gateway->title,
             'description' => $gateway->description,
             'icon'        => $gateway->get_icon_url(),
+            # Height chosen in the settings; 0 keeps the old look (natural size) until the shop saves them
+            'icon_height' => isset( $gateway->settings['logo'] ) ? $gateway->logo_height() : 0,
         );
     }
 }
