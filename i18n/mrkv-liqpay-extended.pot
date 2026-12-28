@@ -1,26 +1,255 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Morkva Liqpay Extended\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-14 07:38+0000\n"
+"Project-Id-Version: morkva LiqPay 1.1.0\n"
+"Report-Msgid-Bugs-To: support@morkva.co.ua\n"
+"POT-Creation-Date: 2026-12-24 13:08+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: \n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
-"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Loco https://localise.biz/\n"
-"X-Loco-Version: 2.6.11; wp-6.6.2\n"
-"X-Domain: mrkv-liqpay-extended"
 
-#: mrkv-liqpay-extended.php:87
+#: includes/class-morkva-liqpay-orders.php:108
+#: includes/class-morkva-liqpay-orders.php:208
+msgid "Hold canceled"
+msgstr ""
+
+#: includes/class-morkva-liqpay-orders.php:160
+msgid "Checking…"
+msgstr ""
+
+#: includes/class-morkva-liqpay-orders.php:168
+#: includes/class-morkva-liqpay-orders.php:219
+msgid "Invalid nonce."
+msgstr ""
+
+#: includes/class-morkva-liqpay-orders.php:173
+#: includes/class-morkva-liqpay-orders.php:224
+#: includes/class-mrkv-liqpay-order-box.php:246
+msgid "You do not have permission to edit orders."
+msgstr ""
+
+#: includes/class-morkva-liqpay-orders.php:244
+#: includes/class-mrkv-liqpay-order-box.php:346
+msgid "Enter amount"
+msgstr ""
+
+#: includes/class-morkva-liqpay-orders.php:268
+#: includes/class-mrkv-liqpay-order-box.php:51
+msgid "Hold finalized"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-order-box.php:39
+msgid "LiqPay status"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-order-box.php:40
+msgid "Paid with"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-order-box.php:41
+#: includes/class-mrkv-liqpay-order-box.php:105
+msgid "Card"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-order-box.php:42
+msgid "Payment system"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-order-box.php:43
+msgid "Approval code"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-order-box.php:45
+#: includes/class-wc-gateway-morkva-liqpay.php:411
+msgid "Merchant ID"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-order-box.php:46
+#: includes/class-wc-gateway-morkva-liqpay.php:418
+msgid "Terminal ID"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-order-box.php:47
+msgid "Amount charged"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-order-box.php:48
+msgid "Commission"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-order-box.php:49
+msgid "Payment ID"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-order-box.php:50
+msgid "LiqPay order ID"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-order-box.php:109
+msgid "QR code"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-order-box.php:110
+msgid "Instant installments"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-order-box.php:111
+msgid "Pay in parts"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-order-box.php:112
+msgid "Invoice"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-order-box.php:113
+msgid "Cash"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-order-box.php:150
+msgid "Payment details appear here once LiqPay confirms the payment."
+msgstr ""
+
+#: includes/class-mrkv-liqpay-order-box.php:234
+msgid "Check payment status"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-order-box.php:253
+msgid "This order is not paid with LiqPay."
+msgstr ""
+
+#: includes/class-mrkv-liqpay-order-box.php:257
+msgid "The order is already paid."
+msgstr ""
+
+#: includes/class-mrkv-liqpay-order-box.php:265
+msgid "LiqPay is not set up."
+msgstr ""
+
+#. translators: %s: LiqPay error description
+#: includes/class-mrkv-liqpay-order-box.php:295
+msgid "LiqPay: the buyer has not paid yet."
+msgstr ""
+
+#: includes/class-mrkv-liqpay-order-box.php:295
+#, php-format
+msgid "LiqPay did not answer: %s"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-order-box.php:316
+msgid "LiqPay: the payment is on hold."
+msgstr ""
+
+#: includes/class-mrkv-liqpay-order-box.php:316
+msgid "LiqPay: paid."
+msgstr ""
+
+#. translators: %s: LiqPay payment status
+#: includes/class-mrkv-liqpay-order-box.php:320
+#, php-format
+msgid "LiqPay: the payment was not completed (%s)."
+msgstr ""
+
+#. translators: %s: LiqPay error description
+#: includes/class-mrkv-liqpay-order-box.php:326
+#, php-format
+msgid "LiqPay: the payment did not go through (%s); the buyer can try again."
+msgstr ""
+
+#. translators: %s: LiqPay payment status
+#: includes/class-mrkv-liqpay-order-box.php:330
+#, php-format
+msgid "LiqPay: payment in progress (%s)."
+msgstr ""
+
+#: includes/class-mrkv-liqpay-order-box.php:349
+msgid "Cancel hold"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-order-box.php:350
+msgid "Finalize"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-order-box.php:352
+msgid "Holding period is 30 days"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-sidebar.php:41
+msgid "Return to payments"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-sidebar.php:58
+msgid "Like this plugin?"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-sidebar.php:60
+msgid "Support our efforts with a 5-star review at"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-sidebar.php:64
+msgid "Leave a review"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-sidebar.php:67
 msgid ""
-"<a href=\"https://wordpress.org/plugins/woocommerce/\">WooCommerce</a> is "
-"not installed. Please install <a href=\"https://wordpress."
-"org/plugins/woocommerce/\">WooCommerce</a> before activating this plugin"
+"Not good enough for 5 stars? Contact us via the widget on our website, or "
+"check the documentation."
+msgstr ""
+
+#: includes/class-mrkv-liqpay-sidebar.php:69
+msgid "Visit site"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-sidebar.php:70
+msgid "Documentation"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-sidebar.php:75
+msgid "Check out the Pro version"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-sidebar.php:77
+msgid "Built-in LiqPay fiscal receipts (PRRO)"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-sidebar.php:78
+msgid "PrivatBank payment by installments"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-sidebar.php:79
+msgid "Prepayment by card, the rest on delivery"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-sidebar.php:80
+msgid "Prepayment receipts in Checkbox"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-sidebar.php:81
+msgid "and more"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-sidebar.php:83
+msgid "Buy the Pro version"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-sidebar.php:110
+msgid "Other free plugins"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-sidebar.php:111
+msgid "All our plugins are cross-compatible"
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:90
+msgid "morkva LiqPay "
 msgstr ""
 
 #: includes/class-wc-gateway-morkva-liqpay.php:91
@@ -29,434 +258,398 @@ msgid ""
 "and with Visa and MasterCard payment cards worldwide."
 msgstr ""
 
-#: includes/class-wc-gateway-morkva-liqpay.php:654
-#: includes/class-wc-gateway-morkva-liqpay.php:661
-msgid "acq_id:  "
+#: includes/class-wc-gateway-morkva-liqpay.php:123
+msgid "Return to the site after payment"
 msgstr ""
 
-#: includes/class-wc-gateway-morkva-liqpay.php:677
-msgid "agent_commission:  "
+#: includes/class-wc-gateway-morkva-liqpay.php:124
+msgid ""
+"After payment, LiqPay shows its result page with a button back to your site. "
+"To send buyers to your Thank you page automatically, ask PrivatBank (LiqPay) "
+"support to turn on auto redirect for your shop. The plugin already sends the "
+"return address — the Thank you page of the order — with every payment."
 msgstr ""
 
-#: includes/class-morkva-liqpay-orders.php:90
-msgid "All our plugins are cross-compatible"
+#: includes/class-wc-gateway-morkva-liqpay.php:126
+msgid "Callback URL"
 msgstr ""
 
-#: includes/class-morkva-liqpay-orders.php:82
-msgid "and more"
+#: includes/class-wc-gateway-morkva-liqpay.php:128
+msgid ""
+"For information: the plugin sends this address with every payment, so "
+"nothing needs to be set in the LiqPay cabinet. LiqPay reports payment "
+"results to it; it must stay reachable (not blocked by a firewall or a "
+"maintenance mode)."
 msgstr ""
 
-#: includes/class-wc-gateway-morkva-liqpay.php:181
-msgid "API private_key"
+#: includes/class-wc-gateway-morkva-liqpay.php:130
+msgid "Log"
 msgstr ""
 
-#: includes/class-wc-gateway-morkva-liqpay.php:173
-msgid "API public_key"
+#. translators: %s: log source name
+#: includes/class-wc-gateway-morkva-liqpay.php:133
+#, php-format
+msgid ""
+"Requests to LiqPay and its callbacks are always written to WooCommerce → "
+"Status → Logs, source \"%s\": there is nothing to turn on. Private keys are "
+"never written."
 msgstr ""
 
-#: includes/class-wc-gateway-morkva-liqpay.php:717
-msgid "authcode_debit:  "
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:204
-msgid "Automatic cancellation of holding when the order status changes"
-msgstr ""
-
-#: includes/class-morkva-liqpay-orders.php:85
-msgid "Buy Pro-version"
-msgstr ""
-
-#: includes/class-morkva-liqpay-orders.php:221
-msgid "Cancel"
-msgstr ""
-
-#: includes/class-morkva-liqpay-orders.php:219
-msgid "Cancel hold"
-msgstr ""
-
-#: includes/class-morkva-liqpay-orders.php:68
-msgid "Check out pro-version"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:701
-msgid "commission_credit:  "
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:206
-msgid "Configure the display of the payment method logo on the checkout page"
-msgstr ""
-
-#: includes/class-morkva-liqpay-orders.php:56
-msgid "Contact us via the widget on our website, or check out"
-msgstr ""
-
-#: includes/classes/MorkvaLiqPay.php:228
-msgid "Currency is not supported"
-msgstr ""
-
-#: includes/classes/MorkvaLiqPay.php:221
-msgid "Currency value is not set"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:239
-msgid "Custom logo url"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:300
-msgid "Debug mode"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:158
-msgid "Description"
-msgstr ""
-
-#: includes/classes/MorkvaLiqPay.php:235
-msgid "Description value is not set"
-msgstr ""
-
-#: includes/class-morkva-liqpay-orders.php:63
-msgid "Documantation"
-msgstr ""
-
-#: includes/class-morkva-liqpay-orders.php:56
-msgid "documantation"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:145
-#: includes/class-wc-gateway-morkva-liqpay.php:198
-#: includes/class-wc-gateway-morkva-liqpay.php:271
-#: includes/class-wc-gateway-morkva-liqpay.php:278
-msgid "Enable"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:302
-msgid "Enable Debug mode"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:144
+#: includes/class-wc-gateway-morkva-liqpay.php:250
 msgid "Enable/disable"
 msgstr ""
 
-#: includes/class-morkva-liqpay-orders.php:220
-msgid "Enter amount"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:242
-msgid "Enter full url to image"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:254
-msgid "Enter Merchant ID"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:261
-msgid "Enter Terminal ID"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:769
-msgid "Error during payment"
-msgstr ""
-
-#: includes/class-morkva-liqpay-orders.php:218
-msgid "Finalize"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:217
-msgid "For black background"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:211
-msgid "For white background"
-msgstr ""
-
-#: includes/class-morkva-liqpay-orders.php:60
-msgid "Go to the website"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:233
-msgid "Hide logo"
-msgstr ""
-
-#: includes/class-morkva-liqpay-orders.php:300
-msgid "Hold canceled"
-msgstr ""
-
-#: includes/class-morkva-liqpay-orders.php:339
-msgid "Hold finalized"
-msgstr ""
-
-#: includes/class-morkva-liqpay-orders.php:267
-msgid "Hold is not applied to the order."
-msgstr ""
-
-#: includes/class-morkva-liqpay-orders.php:261
-msgid "Holding period is 30 days"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:197
-msgid "Holds"
-msgstr ""
-
-#. Author URI of the plugin
-msgid "https://morkva.co.ua"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:235
-msgid ""
-"If checked, Liqpay logo or custom logo will not be displayed by the payment "
-"method title"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:227
-msgid "Image height(px)"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:204
-msgid "Image Settings"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:209
-msgid "Image style"
-msgstr ""
-
-#: includes/class-morkva-liqpay-orders.php:54
-msgid "Isn’t good enough for a 5"
-msgstr ""
-
-#: includes/class-morkva-liqpay-orders.php:46
-msgid "Leave"
-msgstr ""
-
-#: includes/class-morkva-liqpay-orders.php:35
-msgid "Like this plugin?"
-msgstr ""
-
-#: includes/class-morkva-liqpay-orders.php:184
-msgid "Liqpay Hold"
-msgstr ""
-
-#. Description of the plugin
-msgid "LiqPay Payment Gateway with callback by morkva"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:736
-msgid ""
-"LiqPay payment has been completed successfully.<br/>LiqPay payment "
-"identifier:  "
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:731
-msgid ""
-"LiqPay payment has been completed, but requires additional approval by "
-"LiqPay. Transaction status: wait_secure.<br/>LiqPay payment identifier:  "
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:726
-msgid ""
-"LiqPay payment hold has been completed successfully.<br/>LiqPay payment "
-"identifier:  "
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:685
-msgid "liqpay_order_id:  "
-msgstr ""
-
 #: includes/class-wc-gateway-morkva-liqpay.php:251
-msgid "Merchant ID"
+#: includes/class-wc-gateway-morkva-liqpay.php:321
+#: includes/class-wc-gateway-morkva-liqpay.php:328
+#: includes/class-wc-gateway-morkva-liqpay.php:355
+msgid "Enable"
 msgstr ""
 
-#. Author of the plugin
-msgid "morkva"
+#: includes/class-wc-gateway-morkva-liqpay.php:257
+msgid "Title"
 msgstr ""
 
-#: includes/class-morkva-liqpay-menu.php:31
-msgid "morkva LiqPay"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:90
-msgid "morkva LiqPay "
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:153
+#: includes/class-wc-gateway-morkva-liqpay.php:259
 msgid "morkva LiqPay - Instant payments around the world"
 msgstr ""
 
-#. Name of the plugin
-msgid "morkva Payment Gateway for LiqPay"
+#: includes/class-wc-gateway-morkva-liqpay.php:264
+msgid "Description"
 msgstr ""
 
-#: includes/class-wc-gateway-morkva-liqpay.php:246
-msgid "National cashback"
+#: includes/class-wc-gateway-morkva-liqpay.php:266
+msgid ""
+"The text that will be visible on the checkout page if you choose the payment "
+"method Liqpay"
 msgstr ""
 
-#: includes/class-wc-gateway-morkva-liqpay.php:544
-#: includes/class-wc-gateway-morkva-liqpay.php:545
-msgid "New order"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:223
-msgid "Only icon"
-msgstr ""
-
-#: includes/class-morkva-liqpay-orders.php:89
-msgid "Other free plugins"
-msgstr ""
-
-#: includes/class-morkva-liqpay-orders.php:72
-msgid "Pay by Parts"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:165
+#: includes/class-wc-gateway-morkva-liqpay.php:271
 msgid "Payment destination"
 msgstr ""
 
-#: includes/class-wc-gateway-morkva-liqpay.php:396
-msgid "Payment for order № "
-msgstr ""
-
-#: includes/class-morkva-liqpay-orders.php:76
-msgid "Payment status validation"
-msgstr ""
-
-#: includes/class-morkva-liqpay-orders.php:80
-msgid "Prepay"
-msgstr ""
-
-#: includes/classes/MorkvaLiqPay.php:97
-msgid "Private Key is not entered in the settings"
-msgstr ""
-
-#: includes/classes/MorkvaLiqPay.php:90
-msgid "Public Key is not entered in the settings"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:693
-msgid "receiver_commission:  "
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:248
-msgid "Request Merchant ID and Terminal ID from LiqPay support"
-msgstr ""
-
-#: includes/class-morkva-liqpay-orders.php:43
-msgid "review at"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:709
-msgid "rrn_debit:  "
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:191
-msgid ""
-"Select the status to which the order status will change after successful "
-"payment"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:638
-msgid "sender_card_mask2:  "
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:646
-msgid "sender_card_type:  "
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:167
-msgid "Shortcodes:"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:304
-msgid "Show Log files"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:189
-msgid "Status of completed payment"
-msgstr ""
-
-#: includes/class-morkva-liqpay-orders.php:37
-msgid "Support our efforts with a"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:167
+#: includes/class-wc-gateway-morkva-liqpay.php:273
 msgid ""
 "Template for the \"description\" field sent to LiqPay (shown to customer as "
 "payment purpose). Available shortcodes: {order_id}, {billing_first_name}, "
 "{billing_last_name}. Leave empty to keep default behavior."
 msgstr ""
 
-#: includes/class-wc-gateway-morkva-liqpay.php:258
-msgid "Terminal ID"
+#: includes/class-wc-gateway-morkva-liqpay.php:273
+msgid "Shortcodes:"
 msgstr ""
 
-#: includes/class-wc-gateway-morkva-liqpay.php:669
-msgid "terminal_id:  "
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:292
-msgid "Test API private_key"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:284
-msgid "Test API public_key"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:270
-msgid "Test mode"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:277
-msgid "Test mode for the administrator"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:265
-msgid "Test mode Settings"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:201
-msgid ""
-"The payment is held for 30 days. After this period, the payment is "
-"automatically finalized. You can finalize it manually from the order page, "
-"or it will be finalized automatically when the status changes."
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:160
-msgid ""
-"The text that will be visible on the checkout page if you choose the payment "
-"method Liqpay"
-msgstr ""
-
-#: includes/classes/MorkvaLiqPay.php:214
-msgid "The value of the request amount is not set"
-msgstr ""
-
-#: includes/classes/MorkvaLiqPay.php:207
-msgid "The version value is not set"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:151
-msgid "Title"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:267
-msgid "To test the method's functionality, use test mode"
-msgstr ""
-
-#: includes/class-wc-gateway-morkva-liqpay.php:167
+#: includes/class-wc-gateway-morkva-liqpay.php:273
 msgid ""
 "{billing_first_name} - The buyer's name as listed in the order's payment "
 "details,"
 msgstr ""
 
-#: includes/class-wc-gateway-morkva-liqpay.php:167
+#: includes/class-wc-gateway-morkva-liqpay.php:273
 msgid ""
 "{billing_last_name} - the buyer's last name as listed in the order's billing "
 "information,"
 msgstr ""
 
-#: includes/class-wc-gateway-morkva-liqpay.php:167
+#: includes/class-wc-gateway-morkva-liqpay.php:273
 msgid "{order_id} - Order ID."
 msgstr ""
 
-#: includes/class-wc-gateway-morkva-liqpay.php:168
+#: includes/class-wc-gateway-morkva-liqpay.php:274
 msgid ""
 "Оплата за замовлення №{order_id} від {billing_last_name} {billing_first_name}"
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:279
+msgid "Payment page language"
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:282
+msgid "Auto (site language)"
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:283
+msgid "Ukrainian"
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:284
+msgid "English"
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:286
+msgid ""
+"Auto: Ukrainian for a Ukrainian site (or the Ukrainian version of a "
+"multilingual site), English for any other language."
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:291
+msgid "API public_key"
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:299
+msgid "API private_key"
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:307
+msgid "Status of completed payment"
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:309
+msgid ""
+"Select the status to which the order status will change after successful "
+"payment"
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:315
+msgid "Test mode Settings"
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:317
+msgid "To test the method's functionality, use test mode"
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:320
+msgid "Test mode"
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:327
+msgid "Test mode for the administrator"
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:334
+msgid "Test API public_key"
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:342
+msgid "Test API private_key"
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:350
+msgid "Holds"
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:354
+msgid "Use holds"
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:358
+msgid "The payment is held for 30 days; after that LiqPay finalizes it automatically. You can finalize or cancel the hold manually from the order page. It is also cancelled automatically when the order gets the status chosen below."
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:361
+msgid "Automatic cancellation of holding when the order status changes"
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:369
+msgid "Logo Settings"
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:371
+msgid "Configure the display of the payment method logo on the checkout page"
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:374
+msgid "Logo at checkout"
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:377
+msgid "No logo"
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:378
+msgid "For a light background"
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:379
+msgid "For a dark background"
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:380
+msgid "Icon only"
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:382
+msgid "Shown next to the payment method name."
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:388
+msgid "Logo height, px"
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:399
+msgid "Custom logo url"
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:402
+msgid ""
+"Full URL of your own image: shown instead of the LiqPay logo chosen above."
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:406
+msgid "National cashback"
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:408
+msgid "Request Merchant ID and Terminal ID from LiqPay support"
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:414
+msgid "Enter Merchant ID"
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:421
+msgid "Enter Terminal ID"
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:578
+msgid "Payment for order № "
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:742
+#: includes/class-wc-gateway-morkva-liqpay.php:743
+msgid "New order"
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:788
+msgid "Refund amount must be greater than zero."
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:1008
+msgid "sender_card_mask2:  "
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:1016
+msgid "sender_card_type:  "
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:1024
+#: includes/class-wc-gateway-morkva-liqpay.php:1031
+msgid "acq_id:  "
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:1039
+msgid "terminal_id:  "
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:1047
+msgid "agent_commission:  "
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:1055
+msgid "liqpay_order_id:  "
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:1063
+msgid "receiver_commission:  "
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:1071
+msgid "commission_credit:  "
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:1079
+msgid "rrn_debit:  "
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:1087
+msgid "authcode_debit:  "
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:1108
+msgid ""
+"LiqPay payment hold has been completed successfully.<br/>LiqPay payment "
+"identifier:  "
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:1113
+msgid ""
+"LiqPay payment has been completed, but requires additional approval by "
+"LiqPay. Transaction status: wait_secure.<br/>LiqPay payment identifier:  "
+msgstr ""
+
+#: includes/class-wc-gateway-morkva-liqpay.php:1118
+msgid ""
+"LiqPay payment has been completed successfully.<br/>LiqPay payment "
+"identifier:  "
+msgstr ""
+
+#. translators: %s: LiqPay transaction status
+#: includes/class-wc-gateway-morkva-liqpay.php:1158
+#, php-format
+msgid "LiqPay: payment failed (status: %s)"
+msgstr ""
+
+#. translators: %s: LiqPay transaction status
+#: includes/class-wc-gateway-morkva-liqpay.php:1165
+#, php-format
+msgid "LiqPay intermediate status: %s"
+msgstr ""
+
+#: includes/classes/MorkvaLiqPay.php:91
+msgid "Public Key is not entered in the settings"
+msgstr ""
+
+#: includes/classes/MorkvaLiqPay.php:98
+msgid "Private Key is not entered in the settings"
+msgstr ""
+
+#: includes/classes/MorkvaLiqPay.php:249
+msgid "The version value is not set"
+msgstr ""
+
+#: includes/classes/MorkvaLiqPay.php:256
+msgid "The value of the request amount is not set"
+msgstr ""
+
+#: includes/classes/MorkvaLiqPay.php:263
+msgid "Currency value is not set"
+msgstr ""
+
+#: includes/classes/MorkvaLiqPay.php:270
+msgid "Currency is not supported"
+msgstr ""
+
+#: includes/classes/MorkvaLiqPay.php:277
+msgid "Description value is not set"
+msgstr ""
+
+#: mrkv-liqpay-extended.php:92
+msgid "Settings"
+msgstr ""
+
+#: mrkv-liqpay-extended.php:110
+msgid ""
+"<a href=\"https://wordpress.org/plugins/woocommerce/\">WooCommerce</a> is "
+"not installed. Please install and activate WooCommerce before activating "
+"this plugin."
+msgstr ""
+
+#. Plugin Name of the plugin
+#: mrkv-liqpay-extended.php
+msgid "morkva LiqPay – VISA/MasterCard, Apple Pay, Google Pay, Privat24"
+msgstr ""
+
+#. Description of the plugin
+#: mrkv-liqpay-extended.php
+msgid ""
+"Accept LiqPay payments in WooCommerce: cards, Apple Pay, Google Pay, "
+"Privat24, holds and refunds."
+msgstr ""
+
+#. Author of the plugin
+#: mrkv-liqpay-extended.php
+msgid "morkva"
+msgstr ""
+
+#. Author URI of the plugin
+#: mrkv-liqpay-extended.php
+msgid "https://morkva.co.ua"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-order-box.php
+msgid "Amount on hold"
+msgstr ""
+
+#: includes/class-mrkv-liqpay-order-box.php
+msgid "Amount released"
 msgstr ""

@@ -1,3 +1,29 @@
+/* Checkout logo preview next to its select (js/admin/admin-mrkv-liqpay.js). */
+.mrkv-liqpay-logo-preview {
+	display: inline-flex;
+	align-items: center;
+	margin-left: 10px;
+	padding: 8px 10px;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	background: #fff;
+	vertical-align: middle;
+}
+
+.mrkv-liqpay-logo-preview.is-dark {
+	background: #1d2327;
+}
+
+.mrkv-liqpay-logo-preview[hidden] {
+	display: none;
+}
+
+.mrkv-liqpay-logo-preview img {
+	display: block;
+	max-width: 400px;
+	width: auto;
+}
+
 label[for="woocommerce_morkva-liqpay_liqpay_image_type_black"],
 label[for="woocommerce_morkva-liqpay_liqpay_image_type_white"],
 label[for="woocommerce_morkva-liqpay_liqpay_image_type_mini"],
