@@ -73,7 +73,10 @@ function mrkv_liqpay_styles_and_scripts()
     
     if ( in_array( $section, $allowed_sections, true ) ) {
         wp_enqueue_style('admin-mrkv-liqpay', LIQPAY_PLUGIN_URL . '/css/morkva-liqpay-admin.css', array(), LIQPAY_VERSION);
-        wp_enqueue_script('admin-mrkv-liqpay', LIQPAY_PLUGIN_URL . '/js/admin/admin-mrkv-liqpay.js', array('jquery'), LIQPAY_VERSION, true);
+        wp_enqueue_script('admin-mrkv-liqpay', LIQPAY_PLUGIN_URL . '/js/admin/admin-mrkv-liqpay.js', array(), LIQPAY_VERSION, true);
+        wp_localize_script('admin-mrkv-liqpay', 'MrkvLiqpayAdmin', array(
+            'logos' => class_exists('WC_Gateway_Morkva_Liqpay') ? WC_Gateway_Morkva_Liqpay::logo_urls() : array(),
+        ));
     }
 }
 
