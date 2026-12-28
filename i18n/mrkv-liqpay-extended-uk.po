@@ -434,14 +434,8 @@ msgid "Test mode Settings"
 msgstr "Тестовий режим"
 
 #: includes/class-wc-gateway-morkva-liqpay.php:201
-msgid ""
-"The payment is held for 30 days. After this period, the payment is "
-"automatically finalized. You can finalize it manually from the order page, "
-"or it will be finalized automatically when the status changes."
-msgstr ""
-"Утримання платежу 30 днів. Після цього періоду платіж автоматично "
-"фіналізується. Можете фіналізувати вручну зі сторінки замовлення, або "
-"автоматично при зміні статусу."
+msgid "The payment is held for 30 days; after that LiqPay finalizes it automatically. You can finalize or cancel the hold manually from the order page. It is also cancelled automatically when the order gets the status chosen below."
+msgstr "Платіж утримується 30 днів; після цього LiqPay списує кошти автоматично. Списати кошти або скасувати холд можна вручну зі сторінки замовлення. Холд також скасовується автоматично, коли замовлення отримує статус, вибраний нижче."
 
 #: includes/class-wc-gateway-morkva-liqpay.php:160
 msgid ""

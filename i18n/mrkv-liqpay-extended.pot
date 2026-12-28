@@ -433,10 +433,7 @@ msgid "Use holds"
 msgstr ""
 
 #: includes/class-wc-gateway-morkva-liqpay.php:358
-msgid ""
-"The payment is held for 30 days. After this period, the payment is "
-"automatically finalized. You can finalize it manually from the order page, "
-"or it will be finalized automatically when the status changes."
+msgid "The payment is held for 30 days; after that LiqPay finalizes it automatically. You can finalize or cancel the hold manually from the order page. It is also cancelled automatically when the order gets the status chosen below."
 msgstr ""
 
 #: includes/class-wc-gateway-morkva-liqpay.php:361
