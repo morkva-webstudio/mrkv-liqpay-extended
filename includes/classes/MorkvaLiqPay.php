@@ -84,29 +84,21 @@ class MorkvaLiqPay
      */
     public function __construct($public_key, $private_key, $api_url = null)
     {
-        # Check Public Key
         if (empty($public_key)) 
         {
-            # Stop job and show error
             throw new InvalidArgumentException(esc_html__('Public Key is not entered in the settings', 'mrkv-liqpay-extended'));
         }
 
-        # Check Private Key
         if (empty($private_key)) 
         {
-            # Stop job and show error
             throw new InvalidArgumentException(esc_html__('Private Key is not entered in the settings', 'mrkv-liqpay-extended'));
         }
 
-        # Save Public Key
         $this->_public_key = $public_key;
-        # Save Private Key
         $this->_private_key = $private_key;
         
-        # If url not null
         if (null !== $api_url) 
         {
-            # Save api url
             $this->_api_url = $api_url;
         }
     }
@@ -118,7 +110,6 @@ class MorkvaLiqPay
      */
     public function get_response_code()
     {
-        # Return response code
         return $this->_server_response_code;
     }
 
@@ -128,7 +119,7 @@ class MorkvaLiqPay
      * @param WC_Order|null $order Order being paid
      * @return string "uk" or "en"
      */
-    public static function mrkv_liqpay_get_language($order = null)
+    public function mrkv_liqpay_get_language($order = null)
     {
         $locale = '';
 
@@ -177,14 +168,10 @@ class MorkvaLiqPay
      */
     public function cnb_link($params)
     {
-        # Combine all parameters
         $params    = $this->cnb_params($params);
-        # Encode all parameters
         $data      = $this->encode_params($params);
-        # Create signature
         $signature = $this->cnb_signature($params);
 
-        # Return request url 
         return $this->_checkout_url . '?' . build_query(array('data' => $data, 'signature' => $signature));
     }
     
@@ -196,10 +183,8 @@ class MorkvaLiqPay
      */
     public function cnb_form_raw($params)
     {
-        # Get all params
         $params = $this->cnb_params($params);
         
-        # Return all data
         return array(
             'url'       => $this->_checkout_url,
             'data'      => $this->encode_params($params),
@@ -216,17 +201,12 @@ class MorkvaLiqPay
      */
     public function cnb_signature($params)
     {
-        # Get all params
         $params      = $this->cnb_params($params);
-        # Get Private key 
         $private_key = $this->_private_key;
 
-        # Encode json params
         $json      = $this->encode_params($params);
-        # Create signature
         $signature = $this->str_to_sign($private_key . $json . $private_key);
 
-        # Return signature
         return $signature;
     }
 
@@ -239,45 +219,33 @@ class MorkvaLiqPay
      */
     private function cnb_params($params)
     {
-        # Set Public Key
         $params['public_key'] = $this->_public_key;
 
-        # Check version data
         if (!isset($params['version'])) 
         {
-            # Show Error message
             throw new InvalidArgumentException(esc_html__('The version value is not set', 'mrkv-liqpay-extended'));
         }
 
-        # Check Amount of order
         if (!isset($params['amount'])) 
         {
-            # Show Error message
             throw new InvalidArgumentException(esc_html__('The value of the request amount is not set', 'mrkv-liqpay-extended'));
         }
 
-        # Check Currency data
         if (!isset($params['currency'])) 
         {
-            # Show Error message
             throw new InvalidArgumentException(esc_html__('Currency value is not set', 'mrkv-liqpay-extended'));
         }
 
-        # Check currency support
         if (!in_array($params['currency'], $this->_supportedCurrencies)) 
         {
-            # Show Error message
             throw new InvalidArgumentException(esc_html__('Currency is not supported', 'mrkv-liqpay-extended'));
         }
 
-        # Check description data
         if (!isset($params['description'])) 
         {
-            # Show Error message
             throw new InvalidArgumentException(esc_html__('Description value is not set', 'mrkv-liqpay-extended'));
         }
 
-        # Return all params
         return $params;
     }
 
@@ -289,7 +257,6 @@ class MorkvaLiqPay
      */
     private function encode_params($params)
     {
-        # Return params
         return base64_encode(json_encode($params));
     }
 
@@ -301,7 +268,6 @@ class MorkvaLiqPay
      */
     public function decode_params($params)
     {
-        # Return params
         return json_decode(base64_decode($params), true);
     }
 
@@ -314,10 +280,8 @@ class MorkvaLiqPay
      */
     public function str_to_sign($str)
     {
-        # Set signature
         $signature = base64_encode(sha1($str, 1));
 
-        # Return signature
         return $signature;
     }
 
@@ -380,17 +344,14 @@ class MorkvaLiqPay
         $json_data = json_encode($data_array);
         $data = base64_encode($json_data);
 
-        # Create the signature
         $signature_str = $this->_private_key . $data . $this->_private_key;
         $signature = base64_encode(sha1($signature_str, true));
 
-        # Prepare POST fields
         $post_fields = http_build_query(array(
             'data' => $data,
             'signature' => $signature
         ));
 
-        # Make the POST request using WordPress HTTP API
         $response = wp_remote_post($url, array(
             'method'    => 'POST',
             'body'      => $post_fields,

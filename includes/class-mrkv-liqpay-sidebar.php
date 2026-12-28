@@ -34,14 +34,14 @@ if ( ! class_exists( 'MRKV_LIQPAY_SIDEBAR' ) ) {
 		 *
 		 * @param string $title Method title.
 		 */
-		public static function header( $title ) {
+		public function header( $title ) {
 			?>
 			<div class="mrkv-liqpay-header">
 				<h2>
 					<small class="wc-admin-breadcrumb"><a href="<?php echo esc_url( admin_url( 'admin.php?page=wc-settings&tab=checkout' ) ); ?>" aria-label="<?php esc_attr_e( 'Return to payments', 'mrkv-liqpay-extended' ); ?>">&#x2934;&#xfe0e;</a></small>
 					<?php echo esc_html( $title ); ?>
 				</h2>
-				<a class="mrkv-liqpay-logo" href="<?php echo esc_url( self::utm( self::SITE_URL ) ); ?>" target="_blank" rel="noopener noreferrer">
+				<a class="mrkv-liqpay-logo" href="<?php echo esc_url( $this->utm( self::SITE_URL ) ); ?>" target="_blank" rel="noopener noreferrer">
 					<img src="<?php echo esc_url( LIQPAY_PLUGIN_URL . 'img/morkva-logo.svg' ); ?>" alt="morkva" width="114" height="35">
 				</a>
 			</div>
@@ -51,7 +51,7 @@ if ( ! class_exists( 'MRKV_LIQPAY_SIDEBAR' ) ) {
 		/**
 		 * Prints the sidebar.
 		 */
-		public static function render() {
+		public function render() {
 			?>
 			<div class="mrkv-liqpay-sidebar">
 				<div class="mrkv-liqpay-sidebar__card">
@@ -62,12 +62,12 @@ if ( ! class_exists( 'MRKV_LIQPAY_SIDEBAR' ) ) {
 					</p>
 					<a class="button button-primary" href="<?php echo esc_url( self::WPORG_URL . '#reviews' ); ?>" target="_blank" rel="noopener">
 						<?php esc_html_e( 'Leave a review', 'mrkv-liqpay-extended' ); ?>
-						<?php self::stars(); ?>
+						<?php $this->stars(); ?>
 					</a>
 					<p><?php esc_html_e( 'Not good enough for 5 stars? Contact us via the widget on our website, or check the documentation.', 'mrkv-liqpay-extended' ); ?></p>
 					<div class="mrkv-liqpay-sidebar__buttons">
-						<a class="button button-primary" href="<?php echo esc_url( self::utm( self::SITE_URL ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Visit site', 'mrkv-liqpay-extended' ); ?></a>
-						<a class="button" href="<?php echo esc_url( self::utm( self::DOCS_URL ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Documentation', 'mrkv-liqpay-extended' ); ?></a>
+						<a class="button button-primary" href="<?php echo esc_url( $this->utm( self::SITE_URL ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Visit site', 'mrkv-liqpay-extended' ); ?></a>
+						<a class="button" href="<?php echo esc_url( $this->utm( self::DOCS_URL ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Documentation', 'mrkv-liqpay-extended' ); ?></a>
 					</div>
 				</div>
 
@@ -80,10 +80,10 @@ if ( ! class_exists( 'MRKV_LIQPAY_SIDEBAR' ) ) {
 						<li><span class="dashicons dashicons-yes" aria-hidden="true"></span><?php esc_html_e( 'Prepayment receipts in Checkbox', 'mrkv-liqpay-extended' ); ?></li>
 						<li><?php esc_html_e( 'and more', 'mrkv-liqpay-extended' ); ?></li>
 					</ul>
-					<a class="button button-primary" href="<?php echo esc_url( self::utm( self::PRO_URL ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Buy the Pro version', 'mrkv-liqpay-extended' ); ?></a>
+					<a class="button button-primary" href="<?php echo esc_url( $this->utm( self::PRO_URL ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Buy the Pro version', 'mrkv-liqpay-extended' ); ?></a>
 				</div>
 
-				<?php self::other_plugins(); ?>
+				<?php $this->other_plugins(); ?>
 			</div>
 			<?php
 		}
@@ -91,11 +91,11 @@ if ( ! class_exists( 'MRKV_LIQPAY_SIDEBAR' ) ) {
 		/**
 		 * "Other free plugins" card, from the morkva plugin list (cached for 12 hours, 1 hour after a failure).
 		 */
-		private static function other_plugins() {
+		private function other_plugins() {
 			$plugins = array_filter(
-				self::fetch_plugins(),
+				$this->fetch_plugins(),
 				function ( $plugin, $key ) {
-					return is_array( $plugin ) && ! self::is_this_plugin( $key, (string) ( $plugin['url'] ?? '' ) );
+					return is_array( $plugin ) && ! $this->is_this_plugin( $key, (string) ( $plugin['url'] ?? '' ) );
 				},
 				ARRAY_FILTER_USE_BOTH
 			);
@@ -118,7 +118,7 @@ if ( ! class_exists( 'MRKV_LIQPAY_SIDEBAR' ) ) {
 						$description = $ukrainian ? ( $plugin['description'] ?? '' ) : ( $plugin['description_en'] ?? '' );
 						?>
 						<li>
-							<a href="<?php echo esc_url( self::utm( $plugin['url'] ) ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $plugin['label'] ); ?></a>
+							<a href="<?php echo esc_url( $this->utm( $plugin['url'] ) ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $plugin['label'] ); ?></a>
 							<?php if ( '' !== $description ) : ?>
 								<span>&ndash; <?php echo esc_html( $description ); ?></span>
 							<?php endif; ?>
@@ -136,7 +136,7 @@ if ( ! class_exists( 'MRKV_LIQPAY_SIDEBAR' ) ) {
 		 * @param string     $url Link from the plugin list.
 		 * @return bool
 		 */
-		public static function is_this_plugin( $key, $url ) {
+		public function is_this_plugin( $key, $url ) {
 			if ( in_array( (string) $key, array( 'mrkv-liqpay-extended', 'mrkv-liqpay-extended-pro' ), true ) ) {
 				return true;
 			}
@@ -149,7 +149,7 @@ if ( ! class_exists( 'MRKV_LIQPAY_SIDEBAR' ) ) {
 		 *
 		 * @return array
 		 */
-		private static function fetch_plugins() {
+		private function fetch_plugins() {
 			$cached = get_transient( self::PLUGINS_KEY );
 
 			if ( false === $cached ) {
@@ -173,7 +173,7 @@ if ( ! class_exists( 'MRKV_LIQPAY_SIDEBAR' ) ) {
 		/**
 		 * Five stars from WordPress itself (wp_star_rating(), as on Plugins → Add New; styled by core admin CSS).
 		 */
-		private static function stars() {
+		private function stars() {
 			if ( ! function_exists( 'wp_star_rating' ) ) {
 				require_once ABSPATH . 'wp-admin/includes/template.php';
 			}
@@ -186,7 +186,7 @@ if ( ! class_exists( 'MRKV_LIQPAY_SIDEBAR' ) ) {
 		 * @param string $url Link.
 		 * @return string
 		 */
-		private static function utm( $url ) {
+		private function utm( $url ) {
 			return add_query_arg(
 				array(
 					'utm_source'   => 'plugin',

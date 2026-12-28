@@ -6,14 +6,10 @@
  * 
  */
 
-# This prevents a public user from directly accessing your .php files
 if (!defined('ABSPATH')) 
 {
-    # Exit if accessed directly
     exit; 
 }
-
-use Automattic\WooCommerce\Utilities\OrderUtil;
 
 /**
  * WC_Gateway_Morkva_Liqpay Class
@@ -30,50 +26,37 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
      */
     public function __construct()
     {
-        # Setup general properties
         $this->setup_properties();
 
-        # Load the settings
         $this->init_form_fields();
         $this->init_settings();
 
-        # Get settings
-        # Save Gateway title
         $this->title = $this->get_option('title');
 
-        # Save Gateway description
         $this->description = $this->get_option('description');
 
-        # Save Gateway default language
         $this->lang = $this->get_option('lang', 'uk');
 
-        # Save Gateway enabled method switcher
         $this->enable_for_methods = $this->get_option('enable_for_methods', array());
 
-        # Save Gateway enabled virtual
         $this->enable_for_virtual = $this->get_option('enable_for_virtual', 'yes') === 'yes';
 
-        # Save type taxonomies support
         $this->supports = array(
                 'products',
                 'refunds',
         );
 
-        # Check woo plugin version
         if (version_compare(WOOCOMMERCE_VERSION, '2.0.0', '>=')) 
         {
-            # Version Woocommerce 2.0.0 
             add_action('woocommerce_api_' . strtolower(get_class($this)), array($this, 'check_response'));
             add_action('woocommerce_update_options_payment_gateways_' . $this->id, array($this, 'process_admin_options'));
         } 
         else 
         {
-            # Version Woocommerce 1.6.6
             add_action('init', array(&$this, 'check_response'));
             add_action('woocommerce_update_options_payment_gateways', array(&$this, 'process_admin_options'));
         }
 
-        # Add payment image
         add_filter( 'woocommerce_gateway_icon', array( $this, 'morkva_liqpay_gateway_icon' ), 100, 2 );
         add_filter('woocommerce_available_payment_gateways', array($this, 'mrkv_filter_gateway_by_admin_test_mode'), 10, 1);
     }
@@ -84,7 +67,6 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
      */
     protected function setup_properties()
     {
-        # Save slug of Morkva Liqpay
         $this->id = 'morkva-liqpay';
         $this->icon = $this->get_admin_icon_url();
         $this->method_title = __('morkva LiqPay ', 'mrkv-liqpay-extended');
@@ -99,7 +81,8 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
 
     public function admin_options() {
         # The method description is a marketing line kept for the payments list, not repeated here
-        MRKV_LIQPAY_SIDEBAR::header( $this->get_method_title() );
+        require_once __DIR__ . '/class-mrkv-liqpay-sidebar.php';
+        ( new MRKV_LIQPAY_SIDEBAR() )->header( $this->get_method_title() );
         ?>
         <div class="mrkv-liqpay-settings">
             <div class="mrkv-liqpay-settings__main">
@@ -409,39 +392,30 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
      */
     public function process_payment($order_id)
     {
-        # Get order data by id
         $order = wc_get_order($order_id);
 
-        # Check order total 
         if ($order->get_total() > 0) 
         {
-            # Send email notification
             $this->pending_new_order_notification($order->get_id());
         } 
 
-        # Include Api Morkva liqpay
         require_once(__DIR__ . '/classes/MorkvaLiqPay.php');
 
-        # Check test mode
         if($this->get_option( 'test_enabled_admin' ) == 'yes' && ( current_user_can('editor') || current_user_can('administrator') ))
         {
-            # Use test keys
             $morkva_liqPay = new MorkvaLiqPay($this->get_option('test_public_key'), $this->get_option('test_private_key'));
         }
         elseif($this->get_option( 'test_enabled' ) == 'yes'  && $this->get_option( 'test_enabled_admin' ) != 'yes')
         {
-            # Use test keys
             $morkva_liqPay = new MorkvaLiqPay($this->get_option('test_public_key'), $this->get_option('test_private_key'));
         }
         else
         {   
-            # Use main keys
             $morkva_liqPay = new MorkvaLiqPay($this->get_option('public_key'), $this->get_option('private_key'));
         }
 
         $action_pay = ($this->get_option( 'use_holds' ) == 'yes') ? 'hold' : 'pay';
         
-        # Create argument of query
         $arrayData = array(
             'version' => '3',
             'action' => $action_pay,
@@ -450,7 +424,7 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
             'description' => $this->getDescription($order->get_id()),
             'order_id' => $order->get_id(),
             'result_url' => $this->get_return_url($order),
-            'language' => MorkvaLiqPay::mrkv_liqpay_get_language($order),
+            'language' => $morkva_liqPay->mrkv_liqpay_get_language($order),
             'server_url' => WC()->api_request_url( 'wc_gateway_morkva_liqpay' )
         );
 
@@ -458,7 +432,6 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
         $order->update_meta_data( 'mrkv_liqpay_accuiring_action',  $action_pay);
         $order->save();
 
-        # Create result link
         $url = $morkva_liqPay->cnb_link($arrayData);
         
         $logger = wc_get_logger();
@@ -473,7 +446,6 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
         $logger->debug( $log_message, $context );
         
 
-        # Return result 
         return array( 
             'result' => 'success',
             'redirect' => $url,
@@ -485,16 +457,12 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
      */
     public function thankyou_page()
     {
-        # Stop job to five seconds
         sleep(5);
 
-        # Get order data 
         $order = wc_get_order($order_id);
 
-        # Check order status
         if (!$order->has_status($this->status) && $this->cancel_pay) 
         {
-            # Show info by payment
             echo wp_kses_post(wpautop(wptexturize($this->cancel_pay)));
         }
     }
@@ -519,20 +487,15 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
      */
     private function pending_new_order_notification($order_id)
     {
-        # Get order data 
         $order = wc_get_order($order_id);
 
-        # Only for "pending" order status
         if (!$order->has_status('pending')) return;
 
-        # Get an instance of the WC_Email_New_Order object
         $wc_email = WC()->mailer()->get_emails()['WC_Email_New_Order'];
 
-        # Create email data
         $wc_email->settings['subject'] = '{site_title} - ' . __('New order', 'mrkv-liqpay-extended') . ' ({order_number}) - {order_date}';
         $wc_email->settings['heading'] = __('New order', 'mrkv-liqpay-extended');
 
-        # Send email
         $wc_email->trigger($order_id);
     }
 
@@ -540,7 +503,6 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
     {
         $keys_access = array();
 
-        # Check test mode
         if($this->get_option( 'test_enabled_admin' ) == 'yes' && ( current_user_can('editor') || current_user_can('administrator') ))
         {
             $keys_access['public_key'] = $this->get_option('test_public_key');
@@ -578,7 +540,6 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
             return new WP_Error('mrkv_liqpay_refund', __('Refund amount must be greater than zero.', 'mrkv-liqpay-extended'));
         }
 
-        # Include Api Morkva liqpay
         require_once(__DIR__ . '/classes/MorkvaLiqPay.php');
 
         $keys_access = $this->get_keys_access();
@@ -665,7 +626,6 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
      */
     public function check_response($inputData)
     {
-        # Get Woo global data
         global $woocommerce;
 
         // phpcs:disable WordPress.Security.NonceVerification.Missing 
@@ -681,7 +641,6 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
         $logger->debug( $log_message, $context );
         
 
-        # If payment success
         if ($success) 
         {
             $data = '';
@@ -699,7 +658,6 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
                 $received_signature = sanitize_text_field(wp_unslash($_POST['signature'])); 
             }
 
-            # Parse JSON data
             $parsed_data = json_decode(base64_decode($data)); 
 
             $log_message = "--- Liqpay Callback Parsed ---\n";
@@ -708,7 +666,6 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
 
             $logger->debug( $log_message, $context );
             
-            # Save main data response
             $received_public_key = $parsed_data->public_key ?? '';
             $order_id     = $parsed_data->order_id ?? '';
             $status              = $parsed_data->status ?? ''; 
@@ -724,7 +681,6 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
                 exit;
             }
 
-            # Get order data
             $order = wc_get_order($order_id);
 
             if(!$order_id)
@@ -744,7 +700,6 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
                 $order->save();
             }
 
-            # Check status response 
             if ($status == 'success' || $status == 'sandbox' || $status == 'hold_wait' || $status == 'wait_secure') 
             {
                 # LiqPay repeats callbacks: a paid order, or a held order told about the same hold again, is already handled
@@ -756,7 +711,6 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
                     {
                         $order->update_meta_data( '_mrkv_liqpay_sender_card_mask2', $parsed_data->sender_card_mask2 );
                         update_post_meta( $order_id, '_mrkv_liqpay_sender_card_mask2', $parsed_data->sender_card_mask2 );
-
 
                         $message .= ' ' . __('sender_card_mask2:  ', 'mrkv-liqpay-extended') . $parsed_data->sender_card_mask2 . '<br>';
                     }
@@ -840,31 +794,25 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
                        $message .= ' ' . __('authcode_debit:  ', 'mrkv-liqpay-extended') . $parsed_data->authcode_debit . '<br>';
                     }
 
-                    // Save the order.
                     $order->save();
 
                     if($status == 'hold_wait')
                     {
-                        # Add to order note payment status
                         $order->add_order_note(__('LiqPay payment hold has been completed successfully.<br/>LiqPay payment identifier:  ', 'mrkv-liqpay-extended') . $parsed_data->liqpay_order_id );
                     }
                     elseif($status == 'wait_secure')
                     {
-                        # Add to order note payment status
                         $order->add_order_note(__('LiqPay payment has been completed, but requires additional approval by LiqPay. Transaction status: wait_secure.<br/>LiqPay payment identifier:  ', 'mrkv-liqpay-extended') . $parsed_data->liqpay_order_id );
                     }
                     else
                     {
-                        # Add to order note payment status
                         $order->add_order_note(__('LiqPay payment has been completed successfully.<br/>LiqPay payment identifier:  ', 'mrkv-liqpay-extended') . $parsed_data->liqpay_order_id );
                     } 
 
                     if(isset($parsed_data) && isset($parsed_data->amount_debit) && isset($order_id)){                 
                         $order->update_meta_data( '_mrkv_liqpay_total_amount', $parsed_data->amount_debit );
-                        // Save amount uah
                         update_post_meta( $order_id, '_mrkv_liqpay_total_amount', $parsed_data->amount_debit );
 
-                        // Save the order.
                         $order->save();
                     }
 
@@ -872,14 +820,11 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
 
                     if($status == 'hold_wait')
                     {
-                        # Update order status
                         $order->update_status('on-hold');
                     }
                     else
                     {
-                        # Update order status
                         $order->update_status($new_order_status);
-                        # Switch payment to complete
                         $order->payment_complete();
                     } 
 
@@ -907,13 +852,11 @@ class WC_Gateway_Morkva_Liqpay extends WC_Payment_Gateway
                     );
                 }
 
-                # Stop server work
                 exit;
             }
         } 
         else 
         {
-            # Stop Wordpress job
             wp_die('IPN Request Failure');
         }
     }

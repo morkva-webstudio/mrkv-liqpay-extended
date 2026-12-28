@@ -1,92 +1,48 @@
 <?php
 use Automattic\WooCommerce\Blocks\Payments\Integrations\AbstractPaymentMethodType;
 
-/**
- * Liqpay Aquiring Gateway Blocks integration
- *
- * @since 1.0.3
- */
-final class WC_Gateway_Morkva_Liqpay_Blocks extends AbstractPaymentMethodType 
-{
-    /**
-     * The gateway instance.
-     *
-     * @var WC_Gateway_Morkva_Liqpay
-     */
-    private $gateway;
+defined( 'ABSPATH' ) || exit;
 
-    /**
-     * Payment method slug.
-     *
-     * @var string
-     */
-    protected $name = 'morkva-liqpay';
-
-    /**
-     * Initializes payment method type.
-     */
-    public function initialize() 
-    {
-        # Get payment gateway settings
-        $this->settings = get_option( "woocommerce_{$this->name}_settings", array() );
-
-        # Initialize payment gateway
-        # The gateway WooCommerce has loaded: a new one would add a second handler of the bank callback
-        $gateways = WC()->payment_gateways()->payment_gateways();
-        $this->gateway = isset($gateways[$this->name]) ? $gateways[$this->name] : new WC_Gateway_Morkva_Liqpay();
+final class WC_Gateway_Morkva_Liqpay_Blocks extends AbstractPaymentMethodType {
+    public function __construct( $name = 'morkva-liqpay' ) {
+        $this->name = $name;
     }
 
-    /**
-     * Returns if this payment method active
-     *
-     * @return boolean
-     */
-    public function is_active() 
-    {
-        # Check if method enabled
-        return $this->gateway->is_available();
+    public function initialize() {
+        // Blocks initializes on every request. Resolve gateways only when checkout needs them.
     }
 
-    /**
-     * Returns an array of scripts registered
-     *
-     * @return array
-     */
-    public function get_payment_method_script_handles() 
-    {
-        # Register script
+    private function gateway() {
+        return WC()->payment_gateways()->payment_gateways()[ $this->name ] ?? null;
+    }
+
+    public function is_active() {
+        $gateway = $this->gateway();
+        return $gateway && $gateway->is_available();
+    }
+
+    public function get_payment_method_script_handles() {
+        $handle = $this->name . '-blocks-integration';
         wp_register_script(
-            'morkva-liqpay-blocks-integration',
-            LIQPAY_PLUGIN_URL . 'js/frontend/morkva-liqpay-blocks.js',
-            array(
-                'wc-blocks-registry',
-                'wc-settings',
-                'wp-element',
-                'wp-html-entities',
-            ),
-            defined( 'LIQPAY_VERSION' ) ? LIQPAY_VERSION : '1.1.1',
+            $handle,
+            LIQPAY_PLUGIN_URL . 'js/frontend/' . $this->name . '-blocks.js',
+            array( 'wc-blocks-registry', 'wc-settings', 'wp-element', 'wp-html-entities' ),
+            LIQPAY_VERSION,
             true
         );
-
-        # Return data
-        return array( 'morkva-liqpay-blocks-integration' );
+        return array( $handle );
     }
 
-    /**
-     * Returns payment method data availible
-     *
-     * @return array
-     */
-    public function get_payment_method_data() 
-    {
-        # Create payment data
-        $payment_data = array(
-            'title' => $this->gateway->title,
-            'description' => $this->gateway->description,
-            'icon' => $this->gateway->get_icon_url()
-        );
+    public function get_payment_method_data() {
+        $gateway = $this->gateway();
+        if ( ! $gateway ) {
+            return array();
+        }
 
-        # Return payment data
-        return $payment_data;
+        return array(
+            'title'       => $gateway->title,
+            'description' => $gateway->description,
+            'icon'        => $gateway->get_icon_url(),
+        );
     }
 }
