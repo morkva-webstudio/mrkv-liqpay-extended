@@ -489,6 +489,10 @@ msgstr "<a href=\"https://wordpress.org/plugins/woocommerce/\">WooCommerce</a> �
 msgid "Amount charged"
 msgstr "Списано"
 
+#: includes/class-mrkv-liqpay-order-box.php
+msgid "Amount on hold"
+msgstr "Заблоковано"
+
 msgid "Approval code"
 msgstr "Код авторизації"
 
