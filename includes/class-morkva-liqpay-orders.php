@@ -22,6 +22,9 @@ if (!class_exists('MRKV_LIQPAY_ORDERS'))
 
 			add_action( 'wp_ajax_mrkv_liqpay_final_payment_hold', array( $this, 'mrkv_liqpay_final_payment_hold_func' ) );
 
+			# "Check payment status" in the LiqPay order box (admin only, no nopriv)
+			add_action( 'wp_ajax_' . MRKV_LIQPAY_ORDER_BOX::STATUS_ACTION, array( 'MRKV_LIQPAY_ORDER_BOX', 'admin_status' ) );
+
 			add_action('mrkv_liqpay_settings_sidebar', [$this, 'mrkv_liqpay_settings_sidebar_func']);
 			add_action('woocommerce_order_status_changed', [$this, 'mrkv_liqpay_finalize_hold'], 10, 4);
 			add_action( 'init', [$this, 'mrkv_liqpay_schedule_log_cleanup'] );
@@ -148,7 +151,15 @@ if (!class_exists('MRKV_LIQPAY_ORDERS'))
 			# Meta boxes are added before the admin header prints the styles, so this still lands in <head>
 			wp_enqueue_style( 'mrkv-liqpay-order', LIQPAY_PLUGIN_URL . 'css/morkva-liqpay-order.css', array(), LIQPAY_VERSION );
 			wp_enqueue_script( 'mrkv-liqpay-order', LIQPAY_PLUGIN_URL . 'js/admin/mrkv-liqpay-order-box.js', array(), LIQPAY_VERSION, true );
-			wp_localize_script( 'mrkv-liqpay-order', 'MrkvLiqpayOrder', array( 'ajaxUrl' => admin_url( 'admin-ajax.php' ) ) );
+			wp_localize_script(
+				'mrkv-liqpay-order',
+				'MrkvLiqpayOrder',
+				array(
+					'ajaxUrl'      => admin_url( 'admin-ajax.php' ),
+					'statusAction' => MRKV_LIQPAY_ORDER_BOX::STATUS_ACTION,
+					'checking'     => __( 'Checking…', 'mrkv-liqpay-extended' ),
+				)
+			);
 	    }
 
 	    public function mrkv_liqpay_cancel_payment_hold_func()
