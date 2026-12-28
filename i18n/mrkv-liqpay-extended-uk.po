@@ -493,6 +493,10 @@ msgstr "Списано"
 msgid "Amount on hold"
 msgstr "Заблоковано"
 
+#: includes/class-mrkv-liqpay-order-box.php
+msgid "Amount released"
+msgstr "Розблоковано"
+
 msgid "Approval code"
 msgstr "Код авторизації"
 

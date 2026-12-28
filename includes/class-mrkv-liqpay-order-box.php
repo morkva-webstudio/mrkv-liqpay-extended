@@ -88,9 +88,15 @@ if ( ! class_exists( 'MRKV_LIQPAY_ORDER_BOX' ) ) {
 				if ( isset( $money[ $key ] ) && is_numeric( $value ) ) {
 					$value = number_format( (float) $value, 2, '.', '' ) . ' ' . $money[ $key ];
 				}
-				// LiqPay sends amount_debit with a hold too: nothing is charged until the hold is finalized
-				if ( '_mrkv_liqpay_total_amount' === $key && self::is_held( $order ) ) {
-					$label = __( 'Amount on hold', 'mrkv-liqpay-extended' );
+				// amount_debit is the whole hold: less may be charged, or nothing if the hold is cancelled
+				if ( '_mrkv_liqpay_total_amount' === $key && 'hold' === $order->get_meta( 'mrkv_liqpay_accuiring_action' ) ) {
+					$charged = $order->get_meta( '_mrkv_liqpay_hold_charged' );
+					if ( is_numeric( $charged ) ) {
+						$value = number_format( (float) $charged, 2, '.', '' ) . ' ' . $order->get_currency();
+					} elseif ( ! self::is_charged( $order ) ) {
+						$released = in_array( $order->get_meta( 'mrkv_liqpay_payment_status' ), self::FAILED_STATES, true );
+						$label    = $released ? __( 'Amount released', 'mrkv-liqpay-extended' ) : __( 'Amount on hold', 'mrkv-liqpay-extended' );
+					}
 				}
 				$values[ $label ] = $value;
 			}
@@ -119,6 +125,17 @@ if ( ! class_exists( 'MRKV_LIQPAY_ORDER_BOX' ) ) {
 			);
 
 			return isset( $labels[ $paytype ] ) ? $labels[ $paytype ] : $paytype;
+		}
+
+		/**
+		 * Whether the money of a hold was charged: on the order page, in the LiqPay cabinet or automatically.
+		 *
+		 * @param WC_Order $order Order paid with a hold.
+		 * @return bool
+		 */
+		private static function is_charged( $order ) {
+			return $order->get_meta( 'mrkv_liqpay_hold_final_date' ) || $order->get_date_paid()
+				|| in_array( $order->get_meta( 'mrkv_liqpay_payment_status' ), array( 'success', 'sandbox', 'wait_secure' ), true );
 		}
 
 		/**
