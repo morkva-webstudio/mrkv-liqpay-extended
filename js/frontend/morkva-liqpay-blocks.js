@@ -8,13 +8,13 @@ const Mrkv_Liqpay_Gateway = {
     label: window.wp.element.createElement(() =>
       window.wp.element.createElement(
         "span",
-        null,
+        { style: { display: 'inline-flex', alignItems: 'center', gap: '12px' } },
+        label_mrkv_liqpay,
         settings_mrkv_liqpay.icon ? window.wp.element.createElement("img", {
           src: settings_mrkv_liqpay.icon,
           alt: label_mrkv_liqpay,
           style: settings_mrkv_liqpay.icon_height ? { height: settings_mrkv_liqpay.icon_height + 'px', maxHeight: settings_mrkv_liqpay.icon_height + 'px', width: 'auto', maxWidth: '100%' } : undefined, // WooCommerce caps label images at 24px (max-height)
-        }) : null,
-        "  " + label_mrkv_liqpay
+        }) : null
       )
     ),
     content: htmlToElem_mrkv_liqpay(settings_mrkv_liqpay.description),
